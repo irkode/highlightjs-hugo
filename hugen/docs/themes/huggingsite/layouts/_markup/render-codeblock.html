@@ -17,8 +17,8 @@
 	{{ $lang := "" }}
 	<div class="{{ $opts.wrapperClass }}"><pre tabindex="0"><code {{ with $type }}{{- printf `class="%s"` . | safeHTMLAttr }}{{- end }}>
 				{{- (transform.HighlightCodeBlock . $opts).Inner -}}
-			</code>
-		</pre>
-	</div>
+			</code></pre
+		>
 	</div>
 {{- end -}}
+{{- /**/ -}}

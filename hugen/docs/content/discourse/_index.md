@@ -25,49 +25,47 @@ Packages can be downloaded from:
 - Discourse theme components
   [highlightjs-hugo-discourse.zip](https://github.com/irkode/highlightjs-hugo/releases/latest/download/highlightjs-hugo-discourse.zip)
 
-  The archive contains all four theme components -- packed ready for import into discourse.
+   The archive contains all four theme components -- packed ready for import into discourse.
 
 ## Usage
 
-- you must have Highlight.js configured in your Instance
+- you must have Highlight.js configured in your Instance (should be default)
 - Download
   [highlightjs-hugo-discourse.zip](https://github.com/irkode/highlightjs-hugo/releases/latest/download/highlightjs-hugo-discourse.zip)
-- Extract to the downloaded archive to a folder of your choice. After extraction the folder contains the ready-to-import theme component archives -- also zip files.
+- Extract to the downloaded archive to a folder of your choice. After extraction the folder contains
+  the ready-to-import theme component archives -- also zip files. Commonly you want
+  `discourse-hugo-html.zip`
 - login as admin to discourse and create a new theme component.
-   - either import one of the archives extracted before
+   - import the archive from filesystem
 
    or
-   - select your archive, extract it and copy the content of the contained `theme-initializer.gjs` to the JS section
-     of your new _Theme component_.
+   - extract it and copy the content of the contained `theme-initializer.gjs` to the JS section of
+     your new _Theme component_.
 
-Standard Styles should already be active in your instance. To take advantage of the special
-scopes (eg _template variables or _context_ have a look [CSS class reference](/highlightjs/css-class-reference). Add these to
+- don't forget to add the language `hugo-html` to your _Posting → Highlighted Languages_ setting.
+  [http://localhost:3000/admin/site_settings/category/posting?filter=highlighted_languages]
+
+Standard styles should already be active in your instance. To take advantage of the special scopes
+(eg _template variables or _context_ have a look at
+[CSS class reference](/highlightjs/css-class-reference). Add these to
+
 - your standard CSS
 - the just created theme component
-- to an own dedicated component just for styling.
+- to a dedicated component just for styling.
 
 Even without you will gain immediate effect of proper highlighted templates.
 
-## Discourse Requirements
-
-The theme components are tested in virtual machines hosted on Windows 11 Professional
-
-- [Discourse Dev Container](https://meta.discourse.org/t/developing-discourse-using-a-dev-container/336366?silent=true)
-   - Discourse 2026.6.0-latest
-   - Ubuntu 26.04 Desktop
-   - Hyper-V
-
-- [Install a DEV Environment on Windows 11](https://meta.discourse.org/t/guide-to-setting-up-discourse-development-environment-windows-11/282227)[^1]
-   - Discourse 3.6.0.beta3-latest (end Oct 2025)
-   - Ubuntu 22.04
-   - WSL
-
-- References:
-   - [API mentioned here](https://meta.discourse.org/t/install-a-new-language-for-highlight-js-via-a-theme-component/292480).
-   - [add language using theme component](https://meta.discourse.org/t/install-a-new-language-for-highlight-js-via-a-theme-component/292480)
-
 ## Support
 
-Use the [issue tracker](https://github.com/irkode/highlightjs-hugo/issues) for feedback, issues, ideas...
+Use the [issue tracker](https://github.com/irkode/highlightjs-hugo/issues) for feedback, issues,
+ideas...
 
-[^1]: deprecated, but much faster than the dev container in a VM
+## Discourse Test Environment
+
+For visual Testing of the Theme component setup and highlighting result we use WSL2 and Docker
+Desktop. Read more in [Discourse Development Environment][discourse-dev]
+
+## References:
+
+- [Discourse API mentioned here](https://meta.discourse.org/t/install-a-new-language-for-highlight-js-via-a-theme-component/292480).
+- [add language using theme component](https://meta.discourse.org/t/install-a-new-language-for-highlight-js-via-a-theme-component/292480)
