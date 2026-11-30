@@ -5,6 +5,8 @@ description = "Thoughts about the 'lang-auto' sometimes added by Discourse which
 
 ## The 'lang-auto' problem
 
+> [UPDATE:] fixed by Discourse Team in July 20206. see [below](#solution) for details
+
 Sometimes we don't get any highlighting in Discourse. That's true for our HuGo grammars as well.
 
 Searching for a reason we found the code to be highlighted is wrapped in `code class="lang-auto"` on

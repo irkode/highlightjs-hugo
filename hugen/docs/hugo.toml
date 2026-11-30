@@ -114,11 +114,17 @@ theme         = "huggingsite"
    parent     = "Discourse"
    weight     = 10
 [[menus.main]]
+   identifier = 'discourse-dev'
+   name       = 'Discours Development'
+   pageRef    = '/discourse/discourse-dev'
+   parent     = "Discourse"
+   weight     = 20
+[[menus.main]]
    identifier = 'lang-auto'
    name       = 'Lang-Auto'
    pageRef    = '/discourse/lang-auto'
    parent     = "Discourse"
-   weight     = 20
+   weight     = 30
 
 # submenu Hugo.js
 [[menus.main]]
