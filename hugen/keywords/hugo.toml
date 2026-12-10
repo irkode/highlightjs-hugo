@@ -31,7 +31,7 @@ uglyUrls = 'true'
       ignoreConfig  = true
       ignoreImports = true
       path          = 'github.com/gohugoio/hugoDocs'
-      version       = 'v0.165.1-0.20261130144625-42a26d20c96c'
+      version       = 'v0.165.1-0.20261210062635-692733c40775'
       [[module.imports.mounts]]
          source = "content/en/functions"
          target = "content/pinned"
@@ -41,4 +41,4 @@ uglyUrls = 'true'
          target = "layouts/functions/_shortcodes"
 
    [module.hugoVersion]
-      min = '0.171.0'
+      min = '0.172.0'

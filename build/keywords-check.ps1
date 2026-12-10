@@ -5,12 +5,17 @@
 .DESCRIPTION
    hugen/keywords/hugo.toml imports github.com/gohugoio/hugoDocs twice - once at the pinned
    version, once at 'master' - mounted side by side. A single `hugo` build therefore
-   produces both hugen/keywords/public/pinned.json (grammars are built from this) and
-   .../latest.json (how far upstream has moved). This script builds once and diffs the two.
+   produces both work/keywords/pinned.json (default -TargetDir; grammars are built from this)
+   and .../latest.json (how far upstream has moved). This script builds once and diffs the two.
 
    -Update adopts 'master' as the new pin: the version it resolved to (read back from
    hugo.direct.sum) is written into hugo.toml's pinned import, and `hugo mod get` re-syncs
-   go.mod/go.sum/hugo.direct.sum to it.
+   go.mod/go.sum to it.
+
+   hugo.direct.sum is a local file, not tracked in git. It is deleted before the build, so it
+   holds only the pin and what 'master' resolved to in this build. Why: Hugo writes one line
+   per versioned import and keeps a stale line while the line count still matches - an old
+   pin left there would be read as 'master' and -Update would downgrade the pin.
 
    Reporting only unless -Update is given; never fails a build. Called by build.ps1 and
    directly by CI, so keep it POSIX-path clean.
@@ -52,6 +57,10 @@ if (-not (Test-Path -PathType Container $SourceDir)) { throw "No such directory:
 if (Test-Path -PathType Container $TargetDir) { Remove-Item -Recurse -Force $TargetDir }
 [void](New-Item -ItemType Directory -Force -Path $TargetDir)
 
+# start without stale lines; the build below writes pin + 'master' (see .DESCRIPTION)
+$sumFile = Join-Path $SourceDir 'hugo.direct.sum'
+if (Test-Path -PathType Leaf $sumFile) { Remove-Item -Force $sumFile }
+
 # voided so hugo's own console lines don't leak into this script's captured return value
 # when a caller does `$result = & keywords-check.ps1 ...`
 [void](exec hugo --source $SourceDir --destination $TargetDir)
@@ -70,17 +79,20 @@ if ($Update) {
    if (-not $pinnedMatch.Success) { throw "No pinned module import version found in $configFile" }
    $pinnedVersion = $pinnedMatch.Groups[2].Value
 
-   # hugo.direct.sum carries one line per resolved version -- whichever isn't the pin is
-   # what 'master' resolved to. No config overlay needed: both versions are already
-   # standing imports, so a plain build resolves both.
-   $sumFile = Join-Path $SourceDir 'hugo.direct.sum'
-   $resolvedVersion = Select-String -Path $sumFile -Pattern 'github\.com/gohugoio/hugoDocs\s+(\S+)' |
-      ForEach-Object { $_.Matches[0].Groups[1].Value } |
-      Where-Object { $_ -ne $pinnedVersion } |
-      Select-Object -First 1
+   # hugo.direct.sum carries one line per versioned import (written fresh by the build above)
+   # -- the one that isn't the pin is what 'master' resolved to. No config overlay needed:
+   # both versions are already standing imports, so a plain build resolves both.
+   $sumVersions = @()
+   if (Test-Path -PathType Leaf $sumFile) {
+      $sumVersions = @(Select-String -Path $sumFile -Pattern 'github\.com/gohugoio/hugoDocs\s+(\S+)' |
+         ForEach-Object { $_.Matches[0].Groups[1].Value })
+   }
+   $resolvedVersion = $sumVersions | Where-Object { $_ -ne $pinnedVersion } | Select-Object -First 1
 
-   if (-not $resolvedVersion) {
+   if ($sumVersions.Count -eq 0) {
       Write-Warning "Could not resolve 'master' to a concrete version in $sumFile - hugo.toml pin left unchanged."
+   } elseif (-not $resolvedVersion) {
+      Write-Host -ForegroundColor Green "hugoDocs 'master' equals the pin '$pinnedVersion' - hugo.toml pin left unchanged."
    } else {
       $newConfig = $config.Remove($pinnedMatch.Index, $pinnedMatch.Length).Insert(
          $pinnedMatch.Index, "$($pinnedMatch.Groups[1].Value)'$resolvedVersion'")
