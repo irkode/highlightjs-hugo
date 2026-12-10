@@ -15,7 +15,7 @@
          "files": [
             "*.gotmpl",
             "**/layouts/**/*.markdown",
-            "**/layouts/**/*.html}",
+            "**/layouts/**/*.html",
             "**/layouts/**/*.js",
             "**/assets/templates/**/*.*"
          ],
@@ -35,6 +35,12 @@
             "parser": "markdown",
             "proseWrap": "always",
             "tabWidth": 3
+         }
+      },
+      {
+         "files": [".agents/**/*.md"],
+         "options": {
+            "proseWrap": "preserve"
          }
       },
       {

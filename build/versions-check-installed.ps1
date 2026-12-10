@@ -3,6 +3,7 @@
 #   1  some tool has another version than wanted  (warning - the developer may want that)
 #   2  some tool is not installed at all          (error - nothing can be built)
 # CI treats any non-zero as a failure; build.ps1 only aborts on 2.
+# Also called directly by CI on the Linux runners (_build-core.yaml), so keep it POSIX-path clean.
 [CmdLetBinding()]
 param(
   [Parameter(Mandatory = $true)][String]$VersionConfigFile = ".versions.json",

@@ -1,3 +1,4 @@
+# Also called directly by CI on the Linux runners (_build-core.yaml), so keep it POSIX-path clean.
 [CmdLetBinding()]
 param(
   [Parameter(Mandatory = $true)][String]$VersionConfigFile = ".versions.json",

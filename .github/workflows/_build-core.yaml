@@ -73,7 +73,6 @@ jobs:
               cache: true
               cache-dependency-path: |
                  hugen/keywords/go.sum
-                 hugen/keywords/hugo.direct.sum
 
          - name: Restore Cache - Hugo binary
            id: cache-hugo-bin

@@ -94,7 +94,7 @@
 {{- end }}
 
 {{- /* flatten the scratch pad to a map{scope: [words]}
-   NOTE: length keys are zero padded to ensure correct sort order, max length is 99 */ -}}
+   NOTE: length keys are zero padded ("%02d") because Hugo sorts map keys as strings ("10" < "9"); max length is 99 */ -}}
 {{- $keywords := dict }}
 {{- range $scope, $values := $pad.Values }}
    {{- $names := slice }}
