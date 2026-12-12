@@ -59,6 +59,11 @@
 				{{- partial "header/menu.html" (dict "menuID" "main" "page" .) -}}
 			</div>
 			<div class="header-right">
+				{{- if site.SearchClient }}
+					<button type="button" id="search-toggle" class="icon-button" aria-haspopup="dialog" aria-controls="search-dialog">
+						<img id="search-toggle-icon" class="header-icon" alt="Search" />
+					</button>
+				{{- end }}
 				{{- with $.Param "baseURLs.repo" }}
 					<a href="{{ . }}"><img id="github-mark" class="header-icon" alt="View on GitHub" /></a>
 				{{- end }}
@@ -67,6 +72,20 @@
 				</button>
 			</div>
 		</header>
+
+      {{- with site.SearchClient }}
+			{{- $client := . }}
+			{{- if not hugo.IsDevelopment }}
+				{{- $client = $client | minify | fingerprint }}
+			{{- end }}
+			<dialog id="search-dialog" aria-label="Search">
+				<div class="search-panel">
+					<input type="search" id="search-input" data-search-client="{{ $client.RelPermalink }}" placeholder="Search" autocomplete="off" autofocus />
+					<p id="search-summary" aria-live="polite"></p>
+					<ul id="search-results"></ul>
+				</div>
+			</dialog>
+		{{- end }}
 
 		<main id="main-content" class="site-main" tabindex="-1">
 			{{- block "main" . }}{{- end }}

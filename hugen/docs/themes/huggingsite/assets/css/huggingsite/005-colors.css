@@ -26,12 +26,15 @@
 
   /* accent — teal family */
   --_accent-light:       #014d4e;
-  --_accent-hover-light: #007373;
+  --_accent-hover-light: #007675;
   --_heading-light:      #043f3f;
 
   --_accent-dark:        #ffb300;
-  --_accent-hover-dark:  #ffe099;
-  --_heading-dark:       rgb(0, 209, 178); /* external theme value */
+  --_accent-hover-dark:  #ffd24d;
+  --_accent-visited-light: #8a5a00;
+  --_link-visited-light:   #2f7f80;
+  --_accent-visited-dark:  #b38a2e;
+  --_heading-dark:       rgb(0, 209, 178);
 
   /* accent-bg (surface behind accent) */
   --_accent-bg-light: var(--_white);
@@ -43,10 +46,11 @@
 
   /* menu button */
   --_menu-button-light: #043f3f;
-  --_menu-button-dark:  rgb(0, 209, 178); /* external theme value */
+  --_menu-button-dark:  rgb(0, 209, 178);
 
   /* highlight / mark */
-  --_marked: #fd3; /* same in both modes */
+  --_marked-light: #fd3;
+  --_marked-dark: #fd3;
 
   /* code */
   --_code-bg-light:        #f0eeee;
@@ -74,9 +78,13 @@
   --accent-hover: light-dark(var(--_accent-hover-light),  var(--_accent-hover-dark));
   --accent-text:  light-dark(var(--_accent-text-light),   var(--_accent-text-dark));
 
+  /* links: light mode has new and visited swapped against the accent */
+  --link:         light-dark(var(--_accent-visited-light), var(--_accent-dark));
+  --link-visited: light-dark(var(--_link-visited-light),    var(--_accent-visited-dark));
+
   /* interactive */
   --menu-button-bg: light-dark(var(--_menu-button-light), var(--_menu-button-dark));
-  --marked:         var(--_marked);
+  --marked:         light-dark(var(--_marked-light), var(--_marked-dark));
 
   /* code */
   --code-bg:          light-dark(var(--_code-bg-light),        var(--_code-bg-dark));

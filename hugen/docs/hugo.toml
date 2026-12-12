@@ -37,6 +37,8 @@ theme         = "huggingsite"
       useEmbedded = "always"
    [markup.goldmark.renderHooks.link]
       useEmbedded = "fallback"
+[search]
+   enable = true
 
 [module]
    [[module.mounts]]

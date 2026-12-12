@@ -1,0 +1,88 @@
+/* search: header button + modal dialog on the right side of the visible main area */
+#search-toggle-icon {
+   content: var(--search-icon);
+}
+
+/* --search-* vars are set by search.js on open and resize */
+#search-dialog {
+   position: fixed;
+   top: var(--search-top, 0);
+   bottom: var(--search-bottom, 0);
+   right: var(--search-right, 5%);
+   left: auto;
+   width: 40vw;
+   height: auto;
+   max-width: none;
+   max-height: none;
+   margin: 0;
+   padding: 0;
+   border: 0;
+   border-left: 2px solid var(--menu-button-bg);
+   background-color: var(--t-main-bg);
+   color: var(--t-text);
+}
+/* header and footer stay visible; a click on them closes the dialog */
+#search-dialog::backdrop {
+   background: transparent;
+}
+
+/* fills the dialog completely, so a click on the dialog itself is a backdrop click */
+.search-panel {
+   display: flex;
+   flex-direction: column;
+   gap: 0.75rem;
+   height: 100%;
+   padding: 0.5rem;
+}
+
+#search-input {
+   width: 100%;
+   padding: 0.4rem 0.6rem;
+   font: inherit;
+   font-size: 1.1rem;
+   color: var(--text);
+   background-color: var(--accent-bg);
+   border: 2px solid var(--menu-button-bg);
+   border-radius: 0.25rem;
+}
+
+#search-results {
+   flex: 1;
+   min-height: 0;
+   overflow-y: auto;
+   overscroll-behavior: contain;
+   margin: 0;
+   padding: 0;
+   list-style: none;
+   li {
+      padding-block: 0.5rem;
+      border-bottom: 1px solid color-mix(in srgb, var(--menu-button-bg) 25%, transparent);
+   }
+   a {
+      font-weight: 600;
+   }
+   p {
+      margin: 0;
+   }
+}
+.search-path {
+   font-size: 0.8rem;
+   color: var(--text-bright);
+}
+#search-summary {
+   margin: 0;
+   font-size: 0.9rem;
+   color: var(--text-bright);
+   font-style: italic;
+}
+/* no empty flex item: it would still add a gap */
+#search-summary:empty {
+   display: none;
+}
+
+/* same breakpoint as 040-media.css */
+@media (max-width: 580px) {
+   #search-dialog {
+      width: 90vw;
+   }
+}
