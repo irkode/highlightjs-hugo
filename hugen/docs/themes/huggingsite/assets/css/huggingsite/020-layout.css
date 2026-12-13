@@ -89,6 +89,12 @@ body {
    background-color: var(--t-accent-bg);
    color: var(--t-text);
 }
+/* drop the side gaps early: gives the header menu room until the burger takes over at 580px */
+@media (max-width: 730px) {
+   body {
+      grid-template-columns: 4px 1fr 4px;
+   }
+}
 body > * {
    grid-column: 2;
 }

@@ -1,8 +1,4 @@
 @media (max-width: 580px) {
-  body {
-    grid-template-columns: 4px 1fr 4px;
-  }
-
   .site-header {
     padding: 2px;
     gap: 0.4rem;
