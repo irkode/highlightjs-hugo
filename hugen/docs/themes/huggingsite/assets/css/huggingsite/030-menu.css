@@ -49,6 +49,11 @@
    cursor: pointer;
 }
 
+/* override the global a:visited color (020-layout.css); must stay before the hover rules */
+.menu-button:visited {
+   color: var(--menu-button-bg);
+}
+
 /* no outer bleed — first/last buttons flush with the nav edges */
 .menu-button:first-child {
    margin-inline-start: 0;
