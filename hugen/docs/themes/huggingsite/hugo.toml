@@ -4,11 +4,43 @@
    [params.huggingsite]
       # maybe a map here if we need more browser storage stuff
       browserLocalStorageKey        = "huggingsite-theme"
-      siteLogo   = "img/huggingsite_logo-48x48.png"
-      [params.huggingsite.images]
-         overlay = "img/highlightjs-icon.png"
-         site    = "img/huggingsite-1254x1254.png"
-         error   = "img/huggingsite_404-1254x1254.png"
+   [params.huggingsite.error404]
+      title   = "404 Page not found"
+      summary = """A lost user arrives in dismay,  
+                      For your own 404's gone astray.  
+                      To keep tempers at zero,  
+                      Be your site's helpful hero:  
+                      Make a custom page showing the way!"""
+
+   [params.huggingsite.layoutImages]
+      [params.huggingsite.layoutImages.default]
+         image   = "img/site.png"
+         overlay = "img/site-overlay.png"
+         scale   = "220x220"
+         overlayPlacement = "bottomleft"
+
+      [params.huggingsite.layoutImages.error]
+         scale   = "192x192"
+         image   = "img/error.png"
+
+      [params.huggingsite.layoutImages.logo]
+         scale = "48x48"
+
+      [params.huggingsite.layoutImages.about]
+         scale = "192x"
+
+      [params.huggingsite.layoutImages.home]
+         scale = "192x192"
+
+      [params.huggingsite.layoutImages.page]
+         scale = "128x128"
+
+      [params.huggingsite.layoutImages.section]
+         scale = "192x192"
+
+      [params.huggingsite.layoutImages.og]
+         scale = "440x440"
+
       [params.huggingsite.markup]
          enableHighlightJS = true
          chromaStyle       = "monokai"

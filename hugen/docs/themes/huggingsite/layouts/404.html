@@ -1,18 +1,36 @@
 {{- define "main" }}
-{{- $teaser := partial "img/overlay.html" (dict "image" site.Params.huggingsite.images.error) }}
-<article class="headline center">
-	<div class="main">
-		<img class="img192" src="{{ $teaser.RelPermalink }}" alt=""/>
+{{- $errorPage := site.GetPage "/error-404" }}
+<section class="headline center">
+	<div>
+		{{- with partial "img/overlay.html" (dict "type" "error") "error" }}
+			{{- if and (reflect.IsImageResource .) (reflect.IsImageResourceWithMeta .) }}
+				<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="404 Image" />
+			{{- else }}
+				{{- $size := partialCached "img/layout-size.html" "error" "error" }}
+				<img src="{{ .RelPermalink }}"{{ with $size.width }} width="{{ . }}"{{ end }}{{ with $size.height }} height="{{ . }}"{{ end }} alt="404 image" />
+			{{- end }}
+		{{- end }}
 	</div>
-	<aside>
-		<h1>404 Page not Found</h1>
-		<p>
-			Here is nothing at all you can fetch,</br>
-			There might be other <b><em>Ode</em></b>s to catch.</br>
-			You found only <b><em>Irk</em></b> on this site,</br>
-			You could try other pages that might,</br>
-			But better: <a href="{{ absURL "" }}"> restart from scratch.</a>
-		</p>
-	</aside>
-</article>
+	<div class="headline-text">
+		{{- with $errorPage }}
+			<h1>{{- .Title }}</h1>
+			{{- .Summary }}
+		{{- else }}
+			<h1>{{ or site.Params.huggingsite.error404.title hugo.Data.huggingsite.error404.title }}</h1>
+			<p>{{- or site.Params.huggingsite.error404.summary hugo.Data.huggingsite.error404.summary | .RenderString }}</p>
+		{{- end }}
+	</div>
+</section>
+{{- with $errorPage }}
+	<section>
+		{{ .ContentWithoutSummary }}
+	</section>
 {{- end }}
+{{- end }}
+
+{{- define "footer-left" }}
+{{- with site.GetPage "/error-404" }}
+	<p>{{- partialCached "f/print-page-date.html" . .Path }}</p>
+{{- end }}
+{{- end }}
+{{- /**/ -}}

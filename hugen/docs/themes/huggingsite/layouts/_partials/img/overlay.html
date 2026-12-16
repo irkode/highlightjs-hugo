@@ -1,33 +1,80 @@
+{{- /*
+   overlay image with another image
+
+   parameters: DICT
+   - image: the image to overlay
+   - overlay: the image used as overlay
+   - overlayplacement: overlay location on the base image
+   - scale: the target scale of the result image
+   - type: initialize values from params.huggingsite.images.type
+*/ -}}
+{{- $c := math.Counter }}
 {{- $opts := . }}
-{{- $overlayPath := or (index $opts "overlay") site.Params.huggingsite.images.overlay }}
-{{- $imagePath := index $opts "image" }}
-{{- $tileSize := div (or (index $opts "size") 192) 4 }}
-{{- $imageSizeString := string (mul 4 $tileSize) }}
-{{- $overlay := "" }}
-{{- with resources.Get $overlayPath }}
-	{{- with .Resize (printf "%dx" $tileSize) }}
-		{{ $overlay = images.Overlay . 0 (mul 3 $tileSize) }}
-	{{- else }}
-		{{- errorf "resize overlay image failed: [ %q ]" $overlayPath }}
-	{{ end }}
-{{- else }}
-	{{- warnf "overlay image not found [ %q ]" $overlayPath }}
+{{- $default := site.Params.huggingsite.layoutImages.default }}
+{{- if not $default }}
+	{{- $default = dict "image" "img/site.png" "overlay" "img/site-overlay.png" "scale" "220x" }}
+	{{- warnidf "HUGIMG_CONFIG" "HUGIMG_CONFIG missing 'huggingsite.layoutImages.default' --> fallback to hardcoded values" }}
+	{{- warnidf "HUGIMG_CONFIG" "HUGIMG_DEFAULT %v" $default }}
 {{- end }}
-{{- $image := resources.Get $imagePath }}
-{{- with $image }}
-	{{- with .Resize (add $imageSizeString "x") }}
-		{{ if $overlay }}
-			{{ with .Filter $overlay }}
-				{{- $image = . }}
-			{{- else }}
-				{{- warnf "apply overlay failed for: [ %q ]" $image }}
-			{{- end }}
-		{{- end }}
+{{- if isSet site.Params.huggingsite.layoutImages $opts.type }}
+	{{- with index site.Params.huggingsite.layoutImages $opts.type }}
+		{{- $opts = merge $default . $opts }}
 	{{- else }}
-		{{- errorf "resize teaser image failed: [ %q ]" $image }}
+		{{- $opts = merge $default $opts }}
 	{{- end }}
 {{- else }}
-	{{- errorf "teaser image not found [ %q ]" $imagePath }}
+	{{- warnidf "HUGIMG_CONFIG" "HUGIMG_CONFIG: unknown image definition definition '%s' --> fallback to default values" . }}
+	{{- $opts = merge $default $opts }}
 {{- end }}
-{{- return $image }}
+
+{{ with $image := partialCached "./get-resized-image.html" (slice $opts.image $opts.scale) $opts.image $opts.scale }}
+	{{- if $opts.overlay }}
+		{{ if reflect.IsImageResourceProcessable $image }}
+			{{- $tileScale := printf "%dx%d" (div $image.Width 2) (div $image.Height 2) }}
+			{{- $overlay := partialCached "./get-resized-image.html" (slice $opts.overlay $tileScale) $opts.overlay $tileScale }}
+			{{ if reflect.IsImageResource $overlay }}
+
+				{{- $posX := 0 -}}
+            {{- $posY := 0 }}
+            {{- with $opts.overlayplacement }}
+               {{- if "left" | strings.Contains . }}
+                  {{- $posX = 0 }}
+               {{- else if "right" | strings.Contains . }}
+                  {{- $posX = $overlay.Width }}
+               {{- else -}}
+                  {{- $posX = div $overlay.Width 2 }}
+               {{- end }}
+               {{- if "top" | strings.Contains . }}
+                  {{- $posY = 0 }}
+               {{- else if "bottom" | strings.Contains . }}
+                  {{- $posY = $overlay.Height }}
+               {{- else }}
+                  {{- $posY = div $overlay.Height 2 }}
+               {{- end }}
+            {{- end }}
+
+				{{- with images.Overlay $overlay $posX $posY }}
+					{{- with $image.Filter . }}
+						{{- return . }}
+					{{- else }}
+						{{- errorf "apply overlay to image failed: [ %s -> %s (pos=%d,%d)]" $image $overlay $posX $posY }}
+					{{- end }}
+				{{- else }}
+					{{- errorf "create overlay filter failed: [ %s (scale=%d)]" $overlay $opts.scale }}
+				{{- end }}
+			{{- else }}
+				{{- warnf "overlay is not an image or not processable => no overlay applied: [ %s (scale=%d)]" $overlay $opts.scale }}
+				{{- return . }}
+			{{- end }}
+		{{ else }}
+			{{- warnf "image is not processable [%s] (type=%s) ==> Skipping overlay" . .MediaType }}
+			{{- return . }}
+		{{- end }}
+	{{ else }}
+		{{- return . }}
+	{{- end }}
+{{- else }}
+	{{- errorf "FATAL unhandled error in [ %s ] for [ %s ]" templates.Current.Name $opts.image }}
+{{- end }}
+{{- return index slice 0 -}}
 {{- /**/ -}}

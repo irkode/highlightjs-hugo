@@ -25,7 +25,7 @@
 		<header class="site-header">
 			<div class="header-left">
 				{{- $filter := "" }}
-				{{- $path := "img/highlightjs-icon.png" }}
+				{{- $path := "img/site-overlay.png" }}
 				{{- with resources.Get $path }}
 					{{- with .Resize "20x" }}
 						{{ $filter = images.Overlay . 0 28 }}

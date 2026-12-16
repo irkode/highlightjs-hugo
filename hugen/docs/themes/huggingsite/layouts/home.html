@@ -1,7 +1,7 @@
 {{- define "main" }}
 <div class="headline banner">
 	<div>
-		{{- $teaser := partial "img/overlay.html" (dict "image" site.Params.huggingsite.images.site "size" 128) }}
+		{{- $teaser := partial "img/overlay.html" (dict "type" "home") "home" }}
 		<img class="img128" src="{{ $teaser.RelPermalink }}" alt="" />
 	</div>
 	<aside>
