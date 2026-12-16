@@ -8,14 +8,13 @@ theme         = "huggingsite"
 
 [params]
    description = "Advanced syntax highlighting for HuGo templates"
-   [params.baseURLs]
-      "repo" = "https://github.com/irkode/highlightjs-hugo/"
-      "site" = "https://irkode.github.io/highlightjs-hugo/"
    [params.h4h]
       repository = "https://github.com/irkode/highlightjs-hugo/"
 
    [params.huggingsite]
       siteLogo = "img/site-logo.png"
+      [params.huggingsite.urls]
+         repo = "https://github.com/irkode/highlightjs-hugo/"
       [params.huggingsite.markup]
          enableHighlightJS = true
 
@@ -41,6 +40,10 @@ theme         = "huggingsite"
    enable = true
 
 [module]
+   # [[module.imports]]
+   #    path    = "github.com/irkode/huggingsite"
+   #    version = "v0.0.7"
+
    [[module.mounts]]
       source = "assets"
       target = "assets"

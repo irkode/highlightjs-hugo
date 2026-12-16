@@ -77,7 +77,7 @@ Development Environment is a Windows 11 Professional with a recent _Powershell C
 - Build all
 
    ```text
-   git clone {{< param baseURLs.repo >}} highlightjs-hugo
+   git clone {{< param huggingsite.urls.repo >}} highlightjs-hugo
    Set-Location highlightjs-hugo
    .\build.ps1 -Verbose
    ```

@@ -10,7 +10,7 @@
                       For your own 404's gone astray.  
                       To keep tempers at zero,  
                       Be your site's helpful hero:  
-                      Make a custom page showing the way!"""
+                      Make a custom page [showing the way](/)!"""
 
    [params.huggingsite.layoutImages]
       [params.huggingsite.layoutImages.default]
