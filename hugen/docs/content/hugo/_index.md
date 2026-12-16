@@ -3,6 +3,8 @@ title = "Using with Hugo & Chroma"
 description = "Combine Chroma's fast build-time highlighting with Highlight.js for Hugo templates: a minimal setup passing what Chroma cannot highlight to Highlight.js."
 +++
 
+<!--more-->
+
 Of course you could switch completely to Highlight.js. But to get the best of both worlds
 
 - fast static rendering using Chroma at build time

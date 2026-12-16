@@ -3,6 +3,8 @@ Description = "Setup a Discourse development instance for visual testing theme c
 Title = "Development Environment"
 +++
 
+<!--more-->
+
 We use a WSL2 Ubuntu instance connected to our Windows Docker Desktop.
 
 Installation was straight forward and lead to a running Instance with admin access to install our

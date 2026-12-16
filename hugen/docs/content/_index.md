@@ -3,6 +3,8 @@ title = "Advanced syntax highlighting for HuGo templates"
 description = "Advanced syntax highlighting for Hugo and Go templates with Highlight.js - plus Discourse theme components and Chroma-friendly setup."
 +++
 
+<!--more-->
+
 Did you ever wonder why hugo templates get random highlighting in
 [Hugo's Discourse Forum](https://discourse.gohugo.io/)?
 

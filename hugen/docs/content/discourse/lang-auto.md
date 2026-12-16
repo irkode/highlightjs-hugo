@@ -3,6 +3,8 @@ title = "Discourse adds lang-auto"
 description = "Thoughts about the 'lang-auto' sometimes added by Discourse which totally breaks autodetection"
 +++
 
+<!--more-->
+
 ## The 'lang-auto' problem
 
 > [UPDATE:] fixed by Discourse Team in July 20206. see [below](#solution) for details

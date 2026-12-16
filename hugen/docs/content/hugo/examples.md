@@ -3,6 +3,8 @@ title = "Examples - Hugo & Chroma"
 description = "Examples comparing Chroma and Highlight.js output for Hugo templates, styled like Hugo's own documentation."
 +++
 
+<!--more-->
+
 Example how Hugo's documentation could look like styled with _highlighjs-hugo_
 
 ## Rendered with Chroma (go-template)

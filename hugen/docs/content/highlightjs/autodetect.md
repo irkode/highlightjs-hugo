@@ -3,6 +3,8 @@ title = "A word on auto detection"
 description = "How the Go and Hugo grammars use Highlight.js relevance settings to win auto-detection against Handlebars and other similar template languages."
 +++
 
+<!--more-->
+
 _Handlebars_ and _Go templates_ -- used by [Hugo](https://gohugo.io/) -- have similar template tags.
 Without additional relevance settings Hugo grammars loose most of the time. We add Relevance settings to enhance the auto-detection of Go/Hugo templates.
 
