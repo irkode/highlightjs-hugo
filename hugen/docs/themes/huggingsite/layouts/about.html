@@ -1,0 +1,20 @@
+{{- define "main" }}
+<article class="headline center">
+	<div class="main">
+		{{- with partialCached "img/overlay.html" (dict "type" "about") "about" }}
+			{{- if and (reflect.IsImageResource .) (reflect.IsImageResourceWithMeta .) }}
+				<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="About Image" />
+			{{- else }}
+				{{- $size := partialCached "img/layout-size.html" "about" "about" }}
+				<img src="{{ .RelPermalink }}"{{ with $size.width }} width="{{ . }}"{{ end }}{{ with $size.height }} height="{{ . }}"{{ end }} alt="About Image" />
+			{{- end }}
+		{{- end }}
+	</div>
+	<div class="headline-text">
+		<h1>{{ .Title }}</h1>
+		{{- .Summary }}
+	</div>
+</article>
+{{- .ContentWithoutSummary }}
+{{- end }}
+{{- /**/ -}}

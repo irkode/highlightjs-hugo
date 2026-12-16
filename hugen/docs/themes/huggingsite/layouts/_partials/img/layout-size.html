@@ -1,0 +1,32 @@
+{{- /*
+   width and height for an <img> tag, taken from the scale of a layout image type
+   used when the image has no meta data (e.g. SVG) and the browser has to resize it
+
+   parameters: STRING type (key in huggingsite.layoutImages)
+   returns: DICT with keys width and height ("" if not set)
+
+   scale format: "WxH", "Wx" or "xH", optional resize options after a space
+*/ -}}
+{{- $type := . }}
+{{- $scale := "" }}
+{{- with site.Params.huggingsite.layoutImages }}
+	{{- with .default }}
+		{{- with .scale }}{{ $scale = . }}{{ end }}
+	{{- end }}
+	{{- with index . $type }}
+		{{- with .scale }}{{ $scale = . }}{{ end }}
+	{{- end }}
+{{- end }}
+{{- $width := "" }}
+{{- $height := "" }}
+{{- with $scale }}
+	{{- $parts := split (index (split . " ") 0) "x" }}
+	{{- if eq (len $parts) 2 }}
+		{{- $width = index $parts 0 }}
+		{{- $height = index $parts 1 }}
+	{{- else }}
+		{{- warnidf "HUGIMG_CONFIG" "[HUGIMG_CONFIG] invalid scale '%s' for type '%s' => no width/height set" $scale $type }}
+	{{- end }}
+{{- end }}
+{{- return dict "width" $width "height" $height }}
+{{- /**/ -}}

@@ -1,7 +1,4 @@
 {{- $browserLocalStorageKey := default "huggingsite-theme" site.Params.huggingsite.browserLocalStorageKey }}
-{{- $tpl := templates.Current.Name }}
-{{- $idx := math.Counter }}
-{{- warnf "[%04d][ %-20s ] : %s " $idx $tpl .Path }}
 <script>
 	(function() {
 	var stored = window.localStorage?.getItem({{ $browserLocalStorageKey }});
@@ -10,7 +7,6 @@
 	document.documentElement.dataset.themeAuto = stored ? "false" : "true";
 	})();
 </script>
-
 {{- $params := dict "browserLocalStorageKey" $browserLocalStorageKey }}
 {{- $themeTogglePath := "js/theme-toggle.js" }}
 {{- with resources.Get $themeTogglePath }}

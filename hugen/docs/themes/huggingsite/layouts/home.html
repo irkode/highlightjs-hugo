@@ -1,12 +1,20 @@
 {{- define "main" }}
 <div class="headline banner">
 	<div>
-		{{- $teaser := partial "img/overlay.html" (dict "type" "home") "home" }}
-		<img class="img128" src="{{ $teaser.RelPermalink }}" alt="" />
+		{{- with partial "img/overlay.html" (dict "type" "home") "home" }}
+			{{- if and (reflect.IsImageResource .) (reflect.IsImageResourceWithMeta .) }}
+				<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Site Teaser Image" />
+			{{- else }}
+				{{- $size := partialCached "img/layout-size.html" "home" "home" }}
+				<img src="{{ .RelPermalink }}"{{ with $size.width }} width="{{ . }}"{{ end }}{{ with $size.height }} height="{{ . }}"{{ end }} alt="Site Teaser Image" />
+			{{- end }}
+		{{- else }}
+			{{- errorf " generation of headline image failed: %s" templates.Current.Name }}
+		{{- end }}
 	</div>
-	<aside>
+	<div class="headline-text">
 		<h1>{{ site.Params.Description }}</h1>
-	</aside>
+	</div>
 </div>
 
 {{- .Store.Set "loadHighlightJS" true -}}
@@ -45,5 +53,5 @@
 		</aside>
 	</div>
 
-	{{- .Content }}
+	{{- .ContentWithoutSummary }}
 {{- end }}

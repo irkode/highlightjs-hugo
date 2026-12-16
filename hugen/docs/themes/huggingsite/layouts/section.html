@@ -1,12 +1,18 @@
 {{- define "main" }}
 <div class="headline banner">
 	<div>
-		{{- $teaser := partial "img/overlay.html" (dict "type" "section") "section" }}
-		<img class="img84" src="{{ $teaser.RelPermalink }}" alt="" />
+		{{- with partialCached "img/overlay.html" (dict "type" "section") .Section }}
+			{{- if and (reflect.IsImageResource .) (reflect.IsImageResourceWithMeta .) }}
+				<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Section Teaser Image" />
+			{{- else }}
+				<img src="{{ .RelPermalink }}" width="{{ site.Params.huggingsite.layoutImages.section.size }}" height="{{ site.Params.huggingsite.layoutImages.section.size }}" alt="Section Teaser Image" />
+			{{- end }}
+		{{- end }}
 	</div>
-	<aside>
-		<h1>{{- .Title }}</h1>
-	</aside>
+	<div class="headline-text">
+		<h1>{{- or .Params.Caption .Title }}</h1>
+	</div>
 </div>
-{{- .Content }}
+{{- .ContentWithoutSummary }}
 {{- end }}
+{{- /**/ -}}
