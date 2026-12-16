@@ -1,13 +1,14 @@
 {{- $tpl := templates.Current.Name }}
 {{- $idx := math.Counter }}
 {{- $u := urls.Parse .Destination -}}
-{{ with index site.Params.baseURLs $u.Scheme }}
+{{ with index site.Params.huggingsite.urls $u.Scheme }}
    {{ if eq "site" $u.Scheme }}
       {{ $u = urls.JoinPath "/" $u.Host $u.RequestURI | urls.Parse }}
    {{- else -}}
       {{- $u = urls.JoinPath . $u.Host $u.RequestURI | urls.Parse }}
    {{- end }}
 {{- end }}
+
 {{- $href := $u.String -}}
 {{- if strings.HasPrefix $u.String "#" -}}
 	{{- $href = printf "%s#%s" .PageInner.RelPermalink $u.Fragment -}}

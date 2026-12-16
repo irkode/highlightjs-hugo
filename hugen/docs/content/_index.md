@@ -26,7 +26,7 @@ incorrect or misleading highlighting.
    - Aliases
 
 - Improved automatic language detection (see
-  [A word on Auto detection](site://highlightjs/autodetect.md))
+  [A word on Auto detection](/highlightjs/autodetect.md))
 - Advanced highlighting scopes
 - Prebuilt **browser bundle** for immediate use
 
@@ -53,7 +53,7 @@ As of now we do not publish anything to a CDN.
 
 Downloaded artifacts contain their own `README.md` with instructions.
 
-For more details and examples visit the [Project documentation site](site://)
+For more details and examples visit the [Project documentation site][]
 
 ## Build from Source
 
@@ -92,7 +92,7 @@ Development Environment is a Windows 11 Professional with a recent _Powershell C
 ## Support
 
 Feedback, issues, and ideas are welcome. Please post these to the
-[Project issue tracker](repo://issues)
+[Project issue tracker][]
 
 ## Hugo as a Generator
 
@@ -109,7 +109,7 @@ Hugo is used as a general-purpose generation engine to:
 Take it as a nifty but hacky showcase to use Hugo as a generic templating and publishing engine –
 extended beyond static WEB web sites.
 
-If you want to dig in, here's the source: [Hugen generator](repo://tree/main/hugen)
+If you want to dig in, here's the source: [Hugen generator][]
 
 ## License
 
@@ -128,7 +128,9 @@ Licenses for foreign assets may be different:
 ## References
 
 - [Project GitHub Repository](repo://)
-- [Project Documentation Site](site://)
+- [Project Issue Tracker](repo://issues)
+- [Project Documentation Site](/)
 - [Highlight.JS Homepage](https://highlightjs.org/)
+- [Hugen generator](repo://tree/main/hugen)
 - [Hugo Homepage](https://gohugo.io/)
 - [Hugo Discourse Forum](https://discourse.gohugo.io/)

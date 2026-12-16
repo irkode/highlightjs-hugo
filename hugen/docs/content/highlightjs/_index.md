@@ -73,8 +73,8 @@ may want to check out the [word on auto detection](/highlightjs/autodetect)
 
 ## Extended use cases
 
-- [Use on Discourse](../discourse)
-- [Use with Hugo](../hugo)
+- [Use on Discourse](/discourse)
+- [Use with Hugo](/hugo)
 
 ## Download
 

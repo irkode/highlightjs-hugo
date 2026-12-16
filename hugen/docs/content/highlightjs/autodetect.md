@@ -4,16 +4,13 @@ description = "How the Go and Hugo grammars use Highlight.js relevance settings 
 +++
 
 _Handlebars_ and _Go templates_ -- used by [Hugo](https://gohugo.io/) -- have similar template tags.
-Without additional relevance settings Hugo grammars will loose most of the time. Relevance settings
-are used to beat _Handlebars_ auto-detection for Go/Hugo templates.
+Without additional relevance settings Hugo grammars loose most of the time. We add Relevance settings to enhance the auto-detection of Go/Hugo templates.
 
-If you import both languages flavours -- Hugo and Go there's no way to be sure the right variant is
-taken. For templates having special Hugo stuff (like try, or hugo built_ins) it will work, but
-expect for templates without you might get the wrong flavor.
+Be aware, that using both languages flavours (Hugo and Go) there's we cannot reliable auto-detect all templates. If templates contain special Hugo stuff (like try, or hugo built_ins) it will work, but else you might get the wrong flavor.
 
 - Go template comments get relevance = 10.
 
-   comments start with `{{/*` or `{{- /*` and end with `*/}}` or `*/ -}}`
+  comments start with `{{/*` or `{{- /*` and end with `*/}}` or `*/ -}}`
 
 - Functions in the _hugo_ namespace get relevance = 10 (e.g. hugo.IsDevelopment)
 
@@ -38,9 +35,9 @@ Constructs like this one: `{{- "hello" -}}` may work. You can get that pass the
 
 with that you could even do
 
-- handlebars: `{{- -}}`
-- json: `{ "-": "oops" }`
-- javascript: `Handlebars.registerHelper('-', function (aString) { return aString.toUpperCase() })`
+- Handlebars: `{{- -}}`
+- Json: `{ "-": "oops" }`
+- Javascript: `Handlebars.registerHelper('-', function (aString) { return aString.toUpperCase() })`
 
 Although a JSON field "-" and a function named "-" even more. but some like it short and it's legal.
 
@@ -55,19 +52,16 @@ about relevance is quite unspecific.
 > - "specific modes and keywords wins. If your language breaks auto-detection, it should be fixed by
 >   improving relevance, which is a black art in and of itself"
 
-Highlight.js language grammar for Handlebars is too permissive. Some will shift it to the overall
-discussion where _Syntax_ ends and _Semantic_ starts.
+Highlight.js language grammar for Handlebars is quite permissive. Although some will shift it to the overall -- where _Syntax_ ends and _Semantic_ starts -- discussion.
 
-The above simple "hello" scores 5 in handlebars, with three _Scopes_ identified where two are nested
-within the first one.
+Our ``{{- "hello" -}}` example scores 5 in Handlebars, with three _Scopes_ identified, two of them nested within the outer element.
 
 ```html
-<span class="hljs-template-variable"
-   >{{ <span class="hljs-name">-</span> <span class="hljs-string">"hello"</span> -}}
+<span class="hljs-template-variable">{{ <span class="hljs-name">-</span> <span class="hljs-string">"hello"</span> -}}
 </span>
 ```
 
-with hugo-html that scores 2, with just three scopes in a row
+with hugo-html the score is just 2 having three scopes in a row
 
 ```html
 <span class="hljs-template-tag">{{- </span>
@@ -79,9 +73,11 @@ Nesting seems to raise relevance here.
 
 ### What we currently do
 
-- just keep as is: handlebars and HuGo templates most likely won't be used together.
-   - Use a custom build without handlebars
-   - if you need both, always specify a language for HuGo's templates
+- just keep it as is cause Handlebars and HuGo templates most likely won't be used together.
+
+To overcome: 
+   - Use a custom _HighlightJS_ build without Handlebars.
+   - If you need both, always specify a language for HuGo's templates.
 
 ### If we would want to tackle this:
 
@@ -90,6 +86,12 @@ Nesting seems to raise relevance here.
    - fine tune hugo specific constructs like `{{ with try }}` selectively.
    - raise all Hugo specific keywords, built_ins ...
 
-- a redesign of our scanner to raise relevance with added nesting
-
-we might also analyze the possibility to detect hugo-html vs hugo-text
+- redesign of the highlighting engine to create a nested structure
+  something like:
+  ```html
+  <span class="hljs-template">
+   <span class="hljs-template-tag">{{- </span>
+   <span class="hljs-string">"hello"</span>
+   <span class="hljs-template-tag"> -}}</span>
+  </span>
+  ```
