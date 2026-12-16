@@ -11,10 +11,11 @@
 @import "010-syntax/hugodocs_bare-hljs.css";
 @import "010-syntax/colorful-hljs.css";
 
+@import "015-base.css";
 @import "020-layout.css";
 @import "025-theme-toggle.css";
 @import "026-search.css";
 
 @import "030-menu.css";
 @import "040-media.css";
-@import "041-aside.css";
+@import "041-headline.css";

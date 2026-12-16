@@ -1,9 +1,9 @@
-# Hugginface default theme config
+# Hugginsite default theme config
 
 [params]
    [params.huggingsite]
       # maybe a map here if we need more browser storage stuff
-      storageKey = "huggingsite-theme"
+      browserLocalStorageKey        = "huggingsite-theme"
       siteLogo   = "img/huggingsite_logo-48x48.png"
       [params.huggingsite.images]
          overlay = "img/highlightjs-icon.png"

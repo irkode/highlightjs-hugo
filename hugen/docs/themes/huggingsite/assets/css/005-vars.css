@@ -20,6 +20,5 @@
    --light-mode-icon: url("img/light-mode.svg");
    --github-mark: var(--light-github-mark);
 
-   --icon-license: url("img/license-mit-blue.svg");
    --search-icon: url("img/search.svg");
 }

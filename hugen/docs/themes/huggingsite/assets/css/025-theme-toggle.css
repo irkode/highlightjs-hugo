@@ -38,3 +38,8 @@ html {
       --t-footer-bg 0.5s ease,
       --t-main-bg 0.5s ease;
 }
+
+/* header button icon, follows the current mode */
+#theme-toggle-icon {
+   content: var(--theme-toggle-icon);
+}

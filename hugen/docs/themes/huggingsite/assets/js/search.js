@@ -48,7 +48,7 @@ function initSearch() {
    };
 
    // align the dialog with the visible part of main (between sticky header and footer)
-   // and with its right edge; the width comes from CSS
+   // and with its right edge; CSS sets the width as a share of main's width
    const place = () => {
       const view = document.documentElement;
       const mainRect = main.getBoundingClientRect();
@@ -57,6 +57,9 @@ function initSearch() {
       dialog.style.setProperty("--search-top", `${top}px`);
       dialog.style.setProperty("--search-bottom", `${view.clientHeight - bottom}px`);
       dialog.style.setProperty("--search-right", `${view.clientWidth - mainRect.right}px`);
+      dialog.style.setProperty("--search-main-width", `${mainRect.width}px`);
+      // unitless (px), same width as media queries use; CSS computes the share of main from it
+      dialog.style.setProperty("--search-view-width", `${window.innerWidth}`);
    };
 
    const element = (tag, className, text) => {

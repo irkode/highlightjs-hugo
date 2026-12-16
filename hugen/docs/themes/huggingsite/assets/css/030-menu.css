@@ -176,3 +176,29 @@
    margin-bottom: 0.25rem;
    padding-bottom: 0.4em;
 }
+
+/* ── burger (mobile menu): hidden checkbox, label hidden on desktop ─────── */
+/* shown below 580px, see 040-media.css */
+#burger-toggle {
+   display: none;
+}
+#burger-label {
+   display: none;
+   flex-direction: column;
+   justify-content: center;
+   gap: 5px;
+   padding: 6px 4px;
+   cursor: pointer;
+   line-height: 0;
+}
+#burger-label span {
+   display: block;
+   width: 22px;
+   height: 2px;
+   background-color: var(--menu-button-bg);
+   border-radius: 2px;
+   transition: background-color 180ms ease;
+}
+#burger-label:hover span {
+   background-color: var(--accent-hover);
+}

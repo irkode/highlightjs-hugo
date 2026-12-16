@@ -1,82 +1,21 @@
 /* CSS coded with help from: https://claude.ai/chat/ and the WEB */
 
-/* typography & element defaults */
-pre,
-code,
-pre code {
-   overflow-x: auto;
-   max-width: 100%;
-   white-space: pre;
-   tab-size: var(--tab-size);
-   font-family: var(--mono-font);
-   font-size: 0.85em;
-   font-weight: 400;
+/* page frame: grid, header, footer, main (element defaults are in 015-base.css) */
 
-   border-width: 0;
-   /* reset the global line-height so code block bg has no gaps */
-   line-height: 1.5;
-   background-color: var(--code-bg);
-   color: var(--code-text);
-}
-pre {
-   margin-bottom: calc(0.25em + 0.25rem); /* same as p */
-   padding: 0.5em 0.75em;
-}
-/* links: accent color, explicit underline, dimmed when visited */
-a {
-   color: var(--link);
-   text-decoration: underline;
-}
-a:visited {
-   color: var(--link-visited);
-}
-a:hover,
-a:focus-visible {
-   color: var(--accent-hover);
-}
-/* inline code */
-code:not(pre code) {
-   background-color: var(--code-inline-bg);
-   color: var(--code-inline-text);
-   padding: 0 0.25em;
-}
-code .code-inline,
-p,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-   margin-bottom: calc(0.25em + 0.25rem);
-}
-h1 {
-   color: var(--heading);
-}
-h2,
-h3,
-h4,
-h5,
-h6 {
-   margin-top: calc(0.5em + 0.5rem);
-   color: var(--heading);
-}
-ul,
-ol {
-   margin-block-end: 1em;
-   margin-block-start: 1em;
-   padding-inline-start: 1.5em;
-}
-hr {
-   margin-top: 1.25rem;
-   border: 1px solid var(--text);
-}
-
-#license::after {
-   content: var(--icon-license);
+[data-license]::after {
+   content: attr(data-license);
    display: inline-block;
    vertical-align: middle;
    margin-inline-start: 0.5em;
+   padding: 0.1em 0.5em;
+   border-radius: 0.3em;
+   /* paragraph text, not inherited from the heading */
+   font-size: 1rem;
+   font-weight: 400;
+   font-style: normal;
+   line-height: calc(1em + 0.5rem);
+   background-color: #08c;
+   color: #fff;
 }
 
 /* layout */
@@ -85,9 +24,6 @@ body {
    grid-template-columns: 1fr min(1280px, 90%) 1fr;
    grid-template-rows: auto 1fr auto;
    min-height: 100dvh;
-   font-family: var(--sans-font);
-   background-color: var(--t-accent-bg);
-   color: var(--t-text);
 }
 /* drop the side gaps early: gives the header menu room until the burger takes over at 580px */
 @media (max-width: 730px) {
@@ -141,11 +77,6 @@ body > * {
    background: none;
    color: inherit;
    cursor: pointer;
-}
-/* global keyboard focus ring (menu has its own design and overrides this) */
-:focus-visible {
-   outline: 2px solid var(--accent);
-   outline-offset: 2px;
 }
 .site-footer {
    border-top: 2px solid var(--menu-button-bg);
@@ -210,32 +141,4 @@ body > * {
 /* icon content vars */
 #github-mark {
    content: var(--github-mark);
-}
-#theme-toggle-icon {
-   content: var(--theme-toggle-icon);
-}
-
-/* burger: hidden checkbox, label hidden on desktop */
-#burger-toggle {
-   display: none;
-}
-#burger-label {
-   display: none;
-   flex-direction: column;
-   justify-content: center;
-   gap: 5px;
-   padding: 6px 4px;
-   cursor: pointer;
-   line-height: 0;
-}
-#burger-label span {
-   display: block;
-   width: 22px;
-   height: 2px;
-   background-color: var(--menu-button-bg);
-   border-radius: 2px;
-   transition: background-color 180ms ease;
-}
-#burger-label:hover span {
-   background-color: var(--accent-hover);
 }

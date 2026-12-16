@@ -1,13 +1,19 @@
-import * as h4hParams from '@params';
+import * as params from '@params';
 
-const storageKey = h4hParams.storageKey;
+/**
+ * Theme toggle: cycles auto (follows OS) -> opposite of OS -> same as OS -> auto.
+ *
+ * Expects <button id="theme-toggle"> in the header. The storage key comes from @params
+ * (huggingsite.browserLocalStorageKey); head/js.html sets the initial state inline.
+ */
+function initThemeToggle() {
 const toggleTheme = () => {
+   const storageKey = params.browserLocalStorageKey
    const html = document.documentElement;
    const preferred = window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
    const opposite = preferred === "dark" ? "light" : "dark";
    const isAuto = html.dataset.themeAuto === "true";
    const current = html.dataset.theme;
-   console.log("Toggle");
    let nextScheme;
    let nextAuto;
 
@@ -31,10 +37,8 @@ const toggleTheme = () => {
       window.localStorage?.setItem(storageKey, nextScheme);
    }
 
-
    html.dataset.theme = nextScheme;
    html.dataset.themeAuto = String(nextAuto);
-   nextAuto && (nextScheme === preferred) ? window.localStorage?.removeItem(storageKey) : window.localStorage?.setItem(storageKey, nextScheme);
 };
 document.getElementById("theme-toggle")?.addEventListener("click", (e) => {
    e.preventDefault();
@@ -49,3 +53,6 @@ window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (e)
    html.dataset.theme = preferred;
    html.style.colorScheme = preferred;
 });
+}
+
+initThemeToggle();
