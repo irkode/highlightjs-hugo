@@ -5,7 +5,8 @@
 			{{- if and (reflect.IsImageResource .) (reflect.IsImageResourceWithMeta .) }}
 				<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Section Teaser Image" />
 			{{- else }}
-				<img src="{{ .RelPermalink }}" width="{{ site.Params.huggingsite.layoutImages.section.size }}" height="{{ site.Params.huggingsite.layoutImages.section.size }}" alt="Section Teaser Image" />
+				{{- $size := partialCached "img/layout-size.html" "section" "section" }}
+				<img src="{{ .RelPermalink }}" {{- with $size.width }} width="{{ . }}" {{- end }}{{- with $size.height }} height="{{ . }}" {{- end }} alt="Section Teaser Image" />
 			{{- end }}
 		{{- end }}
 	</div>
@@ -13,6 +14,15 @@
 		<h1>{{- or .Params.Caption .Title }}</h1>
 	</div>
 </div>
+{{- if .Param "huggingsite.listPagesInSection" }}
+   <ul>
+      {{- range .RegularPages }}
+         <li><a href="{{ .RelPermalink }}">{{- with .Title }}{{- . }}{{- else }}{{- .Path }}{{- end -}}</a>
+            {{- .Summary }}
+         </li>
+      {{- end }}
+   </ul>
+{{- end }}
 {{- .ContentWithoutSummary }}
 {{- end }}
 {{- /**/ -}}

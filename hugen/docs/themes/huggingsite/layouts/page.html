@@ -5,7 +5,8 @@
 			{{- if and (reflect.IsImageResource .) (reflect.IsImageResourceWithMeta .) }}
 				<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Page Teaser Image" />
 			{{- else }}
-				<img src="{{ .RelPermalink }}" width="{{ site.Params.huggingsite.layoutImages.page.size }}" height="{{ site.Params.huggingsite.layoutImages.page.size }}" alt="Page Teaser Image" />
+				{{- $size := partialCached "img/layout-size.html" "section" "page" }}
+				<img src="{{ .RelPermalink }}" {{- with $size.width }} width="{{ . }}" {{- end }}{{- with $size.height }} height="{{ . }}" {{- end }} alt="Page Teaser Image" />
 			{{- end }}
 		{{- end }}
 	</div>

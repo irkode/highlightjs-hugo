@@ -1,7 +1,7 @@
 {{- $browserLocalStorageKey := default "huggingsite-theme" site.Params.huggingsite.browserLocalStorageKey }}
 <script>
 	(function() {
-	var stored = window.localStorage?.getItem({{ $browserLocalStorageKey }});
+  var stored = window.localStorage?.getItem({{- $browserLocalStorageKey -}});
 	var preferred = window.matchMedia?.("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 	document.documentElement.dataset.theme = stored || preferred;
 	document.documentElement.dataset.themeAuto = stored ? "false" : "true";

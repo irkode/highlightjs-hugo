@@ -11,10 +11,10 @@
 {{- $scale := "" }}
 {{- with site.Params.huggingsite.layoutImages }}
 	{{- with .default }}
-		{{- with .scale }}{{ $scale = . }}{{ end }}
+		{{- with .scale }}{{- $scale = . }}{{- end }}
 	{{- end }}
 	{{- with index . $type }}
-		{{- with .scale }}{{ $scale = . }}{{ end }}
+		{{- with .scale }}{{- $scale = . }}{{- end }}
 	{{- end }}
 {{- end }}
 {{- $width := "" }}

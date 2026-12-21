@@ -2,16 +2,16 @@
    .Synopsis
    Create a one color rectangle image
 
-   Usage: {{ $img := partial "solid-color-image.html" (dict "color" "3A5A8E" "width" 1200 "height" 630 "format" "png") }}
-   Usage: {{ $img := partial "solid-color-image.html" (slice COLOR [WIDTH] [HEIGHT] [FORMAT]) }}
-   Usage: {{ $img := partial "solid-color-image.html" COLOR }} 1x1
-   Usage: {{ $img := partial "solid-color-image.html" }} <- 1x1 white
+   Usage: {{- $img := partial "solid-color-image.html" (dict "color" "3A5A8E" "width" 1200 "height" 630 "format" "png") }}
+   Usage: {{- $img := partial "solid-color-image.html" (slice COLOR [WIDTH] [HEIGHT] [FORMAT]) }}
+   Usage: {{- $img := partial "solid-color-image.html" COLOR }} 1x1
+   Usage: {{- $img := partial "solid-color-image.html" }} <- 1x1 white
 */ -}}
 {{- $color := "FFFFFF" }}
 {{- $width := 1 }}
 {{- $height := 1 }}
 {{- $format := "png" }}
-{{ with . }}
+{{- with . }}
 	{{- if reflect.IsMap . }}
 		{{- with .color }} {{- $color = . }} {{- end }}
 		{{- if and .width .height }} {{- $width = .width }} {{- $height = .height }}

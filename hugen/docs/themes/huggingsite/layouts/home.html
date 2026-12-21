@@ -6,7 +6,7 @@
 				<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Site Teaser Image" />
 			{{- else }}
 				{{- $size := partialCached "img/layout-size.html" "home" "home" }}
-				<img src="{{ .RelPermalink }}"{{ with $size.width }} width="{{ . }}"{{ end }}{{ with $size.height }} height="{{ . }}"{{ end }} alt="Site Teaser Image" />
+				<img src="{{ .RelPermalink }}" {{- with $size.width }} width="{{ . }}" {{- end }}{{- with $size.height }} height="{{ . }}" {{- end }} alt="Site Teaser Image" />
 			{{- end }}
 		{{- else }}
 			{{- errorf " generation of headline image failed: %s" templates.Current.Name }}
@@ -55,3 +55,4 @@
 
 	{{- .ContentWithoutSummary }}
 {{- end }}
+{{- /**/ -}}

@@ -48,7 +48,7 @@
 					{{- with $v }}
 					{{- printf " %s=%q" $k $v | safeHTMLAttr }}
 					{{- end }}
-				{{- end -}}>{{ $name }}</a
+				{{- end -}}>{{- $name }}</a
 			>
 		{{- else }}
 			<button type="button"
@@ -56,11 +56,11 @@
 					{{- with $v }}
 					{{- printf " %s=%q" $k $v | safeHTMLAttr }}
 					{{- end }}
-				{{- end -}}>{{ $name }}</button
+				{{- end -}}>{{- $name }}</button
 			>
 		{{- end }}
 		{{- with .Children }}
-			<nav class="submenu" id="submenu-{{ $name }}" aria-label="{{ $name }}">
+			<nav class="submenu" id="submenu-{{- $name }}" aria-label="{{ $name }}">
 				{{- partial "inline/menu/walk.html" (dict "page" $page "menuEntries" .) }}
 			</nav>
 		{{- end }}

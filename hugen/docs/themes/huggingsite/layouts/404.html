@@ -7,7 +7,7 @@
 				<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="404 Image" />
 			{{- else }}
 				{{- $size := partialCached "img/layout-size.html" "error" "error" }}
-				<img src="{{ .RelPermalink }}"{{ with $size.width }} width="{{ . }}"{{ end }}{{ with $size.height }} height="{{ . }}"{{ end }} alt="404 image" />
+				<img src="{{ .RelPermalink }}"{{- with $size.width }} width="{{ . }}"{{- end }}{{- with $size.height }} height="{{ . }}"{{- end }} alt="404 image" />
 			{{- end }}
 		{{- end }}
 	</div>
@@ -16,14 +16,14 @@
 			<h1>{{- .Title }}</h1>
 			{{- .Summary }}
 		{{- else }}
-			<h1>{{ or site.Params.huggingsite.error404.title hugo.Data.huggingsite.error404.title }}</h1>
-			<p>{{- or site.Params.huggingsite.error404.summary hugo.Data.huggingsite.error404.summary | .RenderString }}</p>
+			<h1>{{- site.Params.huggingsite.error404.title }}</h1>
+			<p>{{- site.Params.huggingsite.error404.summary | .RenderString }}</p>
 		{{- end }}
 	</div>
 </section>
 {{- with $errorPage }}
 	<section>
-		{{ .ContentWithoutSummary }}
+		{{- .ContentWithoutSummary }}
 	</section>
 {{- end }}
 {{- end }}
