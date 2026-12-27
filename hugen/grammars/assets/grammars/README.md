@@ -3,7 +3,7 @@
 
 # Highlight {{ title $lang }} templates
 
-A language grammar to highlight _{{ title $lang }}_'s templating language with [Highlight.js][].
+A language grammar to highlight _{{ title $lang }}_'s templating language with [highlight.js][].
 
 - [CSS class reference](css-class-reference)
 
@@ -11,7 +11,7 @@ A language grammar to highlight _{{ title $lang }}_'s templating language with [
 
 ## Requirements
 
-The module has been implemented using [Highlight.js][] version 11.11.1. It will most likely not work
+The module has been implemented using [highlight.js][] version 11.11.1. It will most likely not work
 with an older version.
 
 ## Download
@@ -92,9 +92,9 @@ To be on the safe side specify the language you want for every code block.
 
 ## Build your own
 
-The module works with the standard [Highlight.js][] extra build system. Download the grammar source
+The module works with the standard [highlight.js][] extra build system. Download the grammar source
 from our [Releases][] and extract to `highlight.js/extra` directory. Check out the
-[Highlight.js][] documentation for more details.
+[highlight.js][] documentation for more details.
 
 {{ partial "include-page.html" "license-link-partial.md" }}
 {{ partial "include-page.html" "authors.md" }}

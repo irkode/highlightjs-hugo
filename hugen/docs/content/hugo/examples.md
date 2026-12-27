@@ -1,6 +1,6 @@
 +++
 title = "Examples - Hugo & Chroma"
-description = "Examples comparing Chroma and Highlight.js output for Hugo templates, styled like Hugo's own documentation."
+description = "Examples comparing Chroma and highlight.js output for Hugo templates, styled like Hugo's own documentation."
 +++
 
 <!--more-->
@@ -29,7 +29,7 @@ Example how Hugo's documentation could look like styled with _highlighjs-hugo_
 {{ end }}
 ```
 
-## Rendered with HighlightJS (hugo-html)
+## Rendered with highlight.js (hugo-html)
 
 ```hugo-html {style="hugodocs_bare"}
 {{ warnf `%s` templates.Current.Name }}
@@ -51,7 +51,7 @@ Example how Hugo's documentation could look like styled with _highlighjs-hugo_
 {{ end }}
 ```
 
-## Rendered with HighlightJS (hugo-html) plus additional classes
+## Rendered with highlight.js (hugo-html) plus additional classes
 
 ```hugo-html {style="hugodocs"}
 {{ warnf `%s` templates.Current.Name }}

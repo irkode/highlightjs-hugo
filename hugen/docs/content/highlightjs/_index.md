@@ -1,9 +1,11 @@
 +++
-title = "Highlight.js Grammars"
-description = "Highlight.js grammars for Go and Hugo templates (HTML and text), with full keyword and built-in coverage, extra token scopes, and a prebuilt browser bundle."
+title = "highlight.js Grammars"
+description = "highlight.js grammars for Go and Hugo templates (HTML and text), with full keyword and built-in coverage, extra token scopes, and a prebuilt browser bundle."
 +++
 
-Highlight _HuGo_ templates using Highlight.js with additional styles for _HuGo_ specific tokens.
+<!--more-->
+
+Highlight _HuGo_ templates using highlight.js with additional styles for _HuGo_ specific tokens.
 
 ```hugo-html {style="colorful"}
 {{ printf "Autodetect Hello %s -> %s" $World .}}
@@ -22,7 +24,7 @@ Even without the new scopes you will immediate gain proper highlighted HuGo temp
 
 ## Requirements
 
-The modules need Highlight.js v11.11.1 and are tested to work with v11.11.2.
+The modules need highlight.js v11.11.1 and are tested to work with v11.11.2.
 
 ## Usage
 
@@ -86,11 +88,11 @@ Packages can be downloaded from:
 - All Grammar sources to build your own custom Highlight.ja browser engine:
   [highlightjs-hugo-extra-src.zip](https://github.com/irkode/highlightjs-hugo/releases/latest/download/highlightjs-hugo-extra-src.zip)
 
-## Custom Highlight.js build
+## Custom highlight.js build
 
-The modules works with the standard Highlight.js extra build system. Extract a source archive to
+The modules works with the standard highlight.js extra build system. Extract a source archive to
 `highlight.js/extra`. For details on building consult the
-[Highlight.js documentation](https://highlightjs.readthedocs.io/en/latest/index.html).
+[highlight.js documentation](https://highlightjs.readthedocs.io/en/latest/index.html).
 
 ### Keyword and Grammar library - h4h-lib
 
@@ -100,6 +102,6 @@ folder.
 This one is created based on Hugo's (or Go) keywords and contains the _token, regex_ part for the
 languages. It will be regularly updated, to contain the latest keywords.
 
-With this one referenced from outside the grammar a custom Highlight.js build will pack it only once
+With this one referenced from outside the grammar a custom highlight.js build will pack it only once
 to the core. Saves around 10kB uncompressed in the final engine if both _hugo-text_ and _hugo-html_
 are imported.

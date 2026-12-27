@@ -53,7 +53,7 @@ for them.
 ## New scopes (classes)
 
 Themes out in the wild won't have styles for these. If you do not define any for these special
-subclasses, _Highlight.js_ will fallback to the parent style.
+subclasses, _highlight.js_ will fallback to the parent style.
 
 - `property.method` (valid for _Hugo_ only)
 
@@ -107,7 +107,7 @@ We divide Go/Hugo keywords into the following standard scopes.
 
 The HTML grammars use _XML_ as subLanguage. Check the official documentation for scopes used there.
 
-[Highlight.js]: https://highlightjs.readthedocs.io/
+[highlight.js]: https://highlightjs.readthedocs.io/
 
 [^1]: mentioned deeper down in the go template docs.
 [^2]: better match than _keyword_.

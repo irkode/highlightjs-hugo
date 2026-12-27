@@ -1,6 +1,6 @@
 +++
 title = "A word on auto detection"
-description = "How the Go and Hugo grammars use Highlight.js relevance settings to win auto-detection against Handlebars and other similar template languages."
+description = "How the Go and Hugo grammars use highlight.js relevance settings to win auto-detection against Handlebars and other similar template languages."
 +++
 
 <!--more-->
@@ -46,7 +46,7 @@ Although a JSON field "-" and a function named "-" even more. but some like it s
 ## We need a magic wand
 
 The
-[Highlight.js documentation](https://highlightjs.readthedocs.io/en/latest/language-guide.html#relevance)
+[highlight.js documentation](https://highlightjs.readthedocs.io/en/latest/language-guide.html#relevance)
 about relevance is quite unspecific.
 
 > - "it tries to highlight a fragment with all the language definitions and the one that yields
@@ -54,7 +54,7 @@ about relevance is quite unspecific.
 > - "specific modes and keywords wins. If your language breaks auto-detection, it should be fixed by
 >   improving relevance, which is a black art in and of itself"
 
-Highlight.js language grammar for Handlebars is quite permissive. Although some will shift it to the overall -- where _Syntax_ ends and _Semantic_ starts -- discussion.
+highlight.js language grammar for Handlebars is quite permissive. Although some will shift it to the overall -- where _Syntax_ ends and _Semantic_ starts -- discussion.
 
 Our ``{{- "hello" -}}` example scores 5 in Handlebars, with three _Scopes_ identified, two of them nested within the outer element.
 
@@ -78,7 +78,7 @@ Nesting seems to raise relevance here.
 - just keep it as is cause Handlebars and HuGo templates most likely won't be used together.
 
 To overcome: 
-   - Use a custom _HighlightJS_ build without Handlebars.
+   - Use a custom _highlight.js_ build without Handlebars.
    - If you need both, always specify a language for HuGo's templates.
 
 ### If we would want to tackle this:

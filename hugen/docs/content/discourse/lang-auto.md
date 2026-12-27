@@ -12,11 +12,11 @@ description = "Thoughts about the 'lang-auto' sometimes added by Discourse which
 Sometimes we don't get any highlighting in Discourse. That's true for our HuGo grammars as well.
 
 Searching for a reason we found the code to be highlighted is wrapped in `code class="lang-auto"` on
-the page. Highlight.JS just does nothing with that one cause it does not know such a language.
+the page. highlight.js just does nothing with that one cause it does not know such a language.
 
-Research revealed that this is just a marker for the live browser rendering implementation of
+Research revealed that this is a marker for the live browser rendering implementation of
 Discourse. Discourse will first remove that class and then call the Discourse way of "auto
-highlighting" with Highlight.JS.
+highlighting" with highlight.js.
 
 The way Discourse is embedding highlight.JS is quite complex with lots of security and magic under
 the hood. So no exact clue why for now. We already tried to add a Plugin with breaks on that import
@@ -38,7 +38,7 @@ We could not yet track it down to a definite root cause, but since
 - it happens reproducible for the same code (known til now)
 - it perfectly works without Discourse way of doing this
 
-Might be a timing or async problem caused by how Highlight.JS is integrated with Discourse.
+Might be a timing or async problem caused by how highlight.js is integrated with Discourse.
 
 ## Root Cause
 

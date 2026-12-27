@@ -13,7 +13,9 @@
 		{{- end }}
 	</div>
 	<div class="headline-text">
-		<h1>{{ site.Params.Description }}</h1>
+		<h1>{{ .Title }}</h1>
+		{{ .Description | .RenderString}}
+{{ .Summary }}
 	</div>
 </div>
 

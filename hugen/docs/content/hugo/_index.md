@@ -1,16 +1,16 @@
 +++
 title = "Using with Hugo & Chroma"
-description = "Combine Chroma's fast build-time highlighting with Highlight.js for Hugo templates: a minimal setup passing what Chroma cannot highlight to Highlight.js."
+description = "Combine Chroma's fast build-time highlighting with highlight.js for Hugo templates: a minimal setup passing what Chroma cannot highlight to highlight.js."
 +++
 
 <!--more-->
 
-Of course you could switch completely to Highlight.js. But to get the best of both worlds
+Of course you could switch completely to highlight.js. But to get the best of both worlds
 
 - fast static rendering using Chroma at build time
 - dynamic but beautiful code highlighting for Hugo templates
 
-here's a minimal setup how to pass everything Hugo/Chroma cannot highlight to HighlightJS.
+here's a minimal setup how to pass everything Hugo/Chroma cannot highlight to highlight.js.
 
 ## Identifying Chroma output
 
@@ -44,12 +44,12 @@ That's the standard, if you configure it differently (eg custom wrappers) you ha
    </pre>
    ```
 
-## Configure Highlight JS
+## Configure highlight.js
 
-In it's default configuration HighlightJS will pick up `<pre><code>` and highlight it's content.
+In it's default configuration highlight.js will pick up `<pre><code>` and highlight it's content.
 Good for the latter two but the first would be double highlighted with strange effects.
 
-HighlightJS provides options to tweak things like that[^2]. Using teh standard `nohighlight` class
+highlight.js provides options to tweak things like that[^2]. Using teh standard `nohighlight` class
 to the code tag would need much more setup.
 
 The key here is the `chroma`-class on the `pre` tag which is only added when Chroma has done
@@ -83,7 +83,7 @@ CSS styles can be used as usual. Simple Example for a _keyword_
       color: light-dark(#015692, #88aece);
    }
    ```
-- _Highlightjs_
+- _highlight.js_
    ```css
    .hljs-keyword {
       color: blue;

@@ -1,4 +1,4 @@
-# Reusable workflow: sets up the toolchain, generates the Highlight.js grammars, runs the
+# Reusable workflow: sets up the toolchain, generates the highlight.js grammars, runs the
 # markup tests, builds the Discourse theme components and (optionally) the release bundles,
 # and builds the docs site.
 #
@@ -106,22 +106,22 @@ jobs:
            run: |
               ./build/versions-check-installed.ps1 -Verbose -VersionConfigFile .versions.json
 
-         - name: Restore Cache - Highlight.js
+         - name: Restore Cache - highlight.js
            id: cache-highlightjs
            uses: actions/cache/restore@v5
            with:
               path: ${{ env.HIGHLIGHTJS_DIR }}
               key: highlightjs-${{ runner.os }}-${{ env.HIGHLIGHTJS_VERSION }}
 
-         - name: Clone and Setup Highlight.js
+         - name: Clone and Setup highlight.js
            if: steps.cache-highlightjs.outputs.cache-hit != 'true'
            run: |
               git clone --branch ${{ env.HIGHLIGHTJS_VERSION }} --depth 1 https://github.com/highlightjs/highlight.js.git "${{ env.HIGHLIGHTJS_DIR }}"
               Set-Location "${{ env.HIGHLIGHTJS_DIR }}"
               npm ci
-              Write-Host "Highlight.js version folder ready at: ${env:HIGHLIGHTJS_DIR}"
+              Write-Host "highlight.js version folder ready at: ${env:HIGHLIGHTJS_DIR}"
 
-         - name: Save Cache - Highlight.js
+         - name: Save Cache - highlight.js
            if: steps.cache-highlightjs.outputs.cache-hit != 'true'
            uses: actions/cache/save@v5
            with:
@@ -138,23 +138,23 @@ jobs:
                  Write-Host "::warning title=hugoDocs 'master' has keyword changes::keyword changes detected: $($diff.AddedCount) new and $($diff.RemovedCount) deleted - see the step log for details"
               }
 
-         - name: Generate Highlight.js grammars
+         - name: Generate highlight.js grammars
            run: |
               hugo --source ${{ env.HUGEN_GRAMMARS }} --destination ${{ env.HIGHLIGHTJS_EXTRA_DIR }}
 
          # On windows this builds only the listed grammars
          # here we get also the common ones - sick
-         - name: Build Highlight.js Hugo grammars
+         - name: Build highlight.js Hugo grammars
            working-directory: ${{ env.HIGHLIGHTJS_DIR }}
            run: |
               node ./tools/build.js -t node ($ENV:ONLY_LANGUAGES -split '\s+')
 
          # It looks like the `npm run test-markup` on linux does not handle ONLY_EXTRA correctly when
          # enumerating our test files -> it actually ignores all
-         # dunno if this is node/npm problem or the implementation of the Highlight.js build scripts or mine
+         # dunno if this is node/npm problem or the implementation of the highlight.js build scripts or mine
          #
          # WORKAROUND: copy all tests to highlight.js test folder and use $ENV:ONLY_LANGUAGES to set test scope
-         - name: Test Highlight.js Hugo markup
+         - name: Test highlight.js Hugo markup
            working-directory: ${{ env.HIGHLIGHTJS_DIR }}
            run: |
               foreach ($g in ($ENV:ONLY_LANGUAGES -split '\s+')) {
@@ -171,7 +171,7 @@ jobs:
               node ./tools/build.js -t browser hugo-html hugo-text go-html go-text python xml
               Copy-Item  (Join-Path ${{ env.HIGHLIGHTJS_DIR }} "build/highlight.min.js") (Join-Path ${{ env.WORK_DIR }} "highlight-hugo-docs.min.js")
 
-         - name: Build CDN plugins Highlight.js
+         - name: Build CDN plugins highlight.js
            if: inputs.build-release-artifacts
            working-directory: ${{ env.HIGHLIGHTJS_DIR }}
            run: |

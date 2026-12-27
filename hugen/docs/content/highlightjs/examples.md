@@ -1,6 +1,6 @@
 +++
-title = "Examples - Highlight.js Grammars"
-description = "Live examples of the go-html, go-text, hugo-html, and hugo-text Highlight.js grammars, styled with Hugo's documentation theme."
+title = "Examples - highlight.js Grammars"
+description = "Live examples of the go-html, go-text, hugo-html, and hugo-text highlight.js grammars, styled with Hugo's documentation theme."
 +++
 
 <!--more-->

@@ -1,7 +1,7 @@
 function testHighlightJS {
    [CmdLetBinding()]
    param()
-   $Step = "Test Highlight.js"
+   $Step = "Test highlight.js"
    Set-Location $HighlightJsDir
    $EnvOnlyExtra = $ENV:ONLY_EXTRA
    if ($OnlyExtra -eq 'true') { $ENV:ONLY_EXTRA = 'true' } else { $ENV:ONLY_EXTRA = $Null }
@@ -23,7 +23,7 @@ function testHighlightJS {
 function buildHighlightJS {
    [CmdLetBinding()]
    param()
-   $Step = "Build Highlight.js"
+   $Step = "Build highlight.js"
    Set-Location $HighlightJsDir
    $EnvOnlyExtra = $ENV:ONLY_EXTRA
    if ($OnlyExtra -eq 'true') { $ENV:ONLY_EXTRA = 'true' } else { $ENV:ONLY_EXTRA = $Null }
@@ -162,7 +162,7 @@ function cloneHighlightJS {
 # TODO: check if just css copy is enough
 #       at least they have to be patched before build
 #
-# reasoning: Highlight.js build does not collect custom styles from extra modules
+# reasoning: highlight.js build does not collect custom styles from extra modules
 function developerBuild {
    [CmdLetBinding()]
    param()
@@ -248,7 +248,7 @@ function generateHugoGrammars {
    param()
    $TargetDir = Test-Folder -Create -Clean $HighlightJsDir "extra"
    $SourceDir = Test-Folder $HugenDir "grammars"
-   $Step = "Generate Highlight.js grammars to $TargetDir"
+   $Step = "Generate highlight.js grammars to $TargetDir"
    try {
       if ($Skip -contains 'generateHugoGrammars') {
          Write-Verbose "SKIP: $Step"

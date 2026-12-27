@@ -1,14 +1,18 @@
 +++
 title = "Advanced syntax highlighting for HuGo templates"
-description = "Advanced syntax highlighting for Hugo and Go templates with Highlight.js - plus Discourse theme components and Chroma-friendly setup."
+description = '''Advanced syntax highlighting for Hugo and Go templates with highlight.js
+
+ - plus Discourse theme components and Chroma-friendly setup.'''
 +++
+
+Sumary
 
 <!--more-->
 
 Did you ever wonder why hugo templates get random highlighting in
 [Hugo's Discourse Forum](https://discourse.gohugo.io/)?
 
-This is due to the use of [Highlight.js](https://highlightjs.org/), which does not natively support
+This is due to the use of [highlight.js](https://highlightjs.org/), which does not natively support
 Go or Hugo templates. As a result, automatic language detection selects a best match, leading to
 incorrect or misleading highlighting.
 
@@ -16,7 +20,7 @@ incorrect or misleading highlighting.
 
 <!--more-->
 
-### Highlight.js Grammars
+### highlight.js Grammars
 
 - Support for:
    - Hugo and Go templates
@@ -43,7 +47,7 @@ Packages can be downloaded from: [Releases](repo://releases/latest).
 
 - Discourse theme Components:
   [highlightjs-hugo-discourse.zip](repo://releases/latest/download/highlightjs-hugo-discourse.zip)
-- Highlight.js extra sources to build your own:
+- highlight.js extra sources to build your own:
   [highlightjs-hugo-extra-src.zip](repo://releases/latest/download/highlightjs-hugo-extra-src.zip)
 - Ready to use Browser Javascripts:
   [highlightjs-hugo-js-modules.zip](repo://releases/latest/download/highlightjs-hugo-js-modules.zip)
@@ -73,7 +77,7 @@ Development Environment is a Windows 11 Professional with a recent _Powershell C
    - fnm - we switch node versions for highlight.js build
 
 - Components automatically pulled by the build script
-   - Highlight.js 11.11.1 (as a clone)
+   - highlight.js 11.11.1 (as a clone)
    - hugoDocs (as a hugo module)
 
 - Build all
@@ -89,7 +93,7 @@ Development Environment is a Windows 11 Professional with a recent _Powershell C
 ### Notes
 
 - Scripts are optimized for the current development setup
-- Custom Highlight.js builds should use standard Node/npm tooling after module generation
+- Custom highlight.js builds should use standard Node/npm tooling after module generation
 
 ## Support
 
@@ -120,7 +124,7 @@ If you want to dig in, here's the source: [Hugen generator][]
 
 Licenses for foreign assets may be different:
 
-- Highlight.js icon: © 2006, Ivan Sagalaev. (BSD-Clause-3)
+- highlight.js icon: © 2006, Ivan Sagalaev. (BSD-Clause-3)
 - Hugo _borrowed_ styles: © Hugo Authors (Apache-2.0)
 
 ## Author
@@ -132,7 +136,7 @@ Licenses for foreign assets may be different:
 - [Project GitHub Repository](repo://)
 - [Project Issue Tracker](repo://issues)
 - [Project Documentation Site](/)
-- [Highlight.JS Homepage](https://highlightjs.org/)
+- [highlight.js Homepage](https://highlightjs.org/)
 - [Hugen generator](repo://tree/main/hugen)
 - [Hugo Homepage](https://gohugo.io/)
 - [Hugo Discourse Forum](https://discourse.gohugo.io/)

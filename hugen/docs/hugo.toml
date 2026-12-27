@@ -1,6 +1,6 @@
 baseURL = "https://irkode.github.io/highlightjs-hugo/"
 locale  = 'en-US'
-title   = "Highlight 4 Hugo"
+title   = "HighlightJS 4 Hugo"
 
 disableKinds  = ['rss', 'taxonomy', 'term']
 enableGitInfo = true
@@ -72,37 +72,37 @@ theme         = "huggingsite"
 
 # top level entries
 [[menus.main]]
-   name   = 'Highlight.js'
+   name   = "highlight.js"
    weight = 10
 [[menus.main]]
-   name   = 'Discourse'
+   name   = "Discourse"
    weight = 20
 [[menus.main]]
-   name   = 'Hugo'
+   name   = "Hugo"
    weight = 30
 
-# submenu Highlight.js
+# submenu highlight.js
 [[menus.main]]
    identifier = 'Highlightjs_Overview'
    name       = 'Grammars'
    pageRef    = '/highlightjs'
-   parent     = "Highlight.js"
+   parent     = "highlight.js"
    weight     = 1
 [[menus.main]]
    name    = 'CSS Classes'
    pageRef = '/highlightjs/css-class-reference'
-   parent  = "Highlight.js"
+   parent  = "highlight.js"
    weight  = 10
 [[menus.main]]
    name    = 'Autodetect'
    pageRef = '/highlightjs/autodetect'
-   parent  = "Highlight.js"
+   parent  = "highlight.js"
    weight  = 20
 [[menus.main]]
    identifier = 'Highlightjs_Examples'
    name       = 'Examples'
    pageRef    = '/highlightjs/examples'
-   parent     = "Highlight.js"
+   parent     = "highlight.js"
    weight     = 30
 
 # submenu Discourse.js

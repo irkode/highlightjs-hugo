@@ -1,9 +1,9 @@
 +++
-Description = "Discourse theme components that wrap the Highlight.js Go and Hugo grammars for correct template highlighting in Discourse forums."
+Description = "Discourse theme components that wrap the highlight.js Go and Hugo grammars for correct template highlighting in Discourse forums."
 Title = "Discourse Theme Components"
 +++
 
-Wrapped [HighlightJS grammars](/highlightjs) in _Discourse theme components_.
+Wrapped [highlight.js grammars](/highlightjs) in _Discourse theme components_.
 
 ```hugo-html {style="colorful"}
 {{ printf "discourse Hello %s -> %s" $World .}}
@@ -29,7 +29,7 @@ Packages can be downloaded from:
 
 ## Usage
 
-- you must have Highlight.js configured in your Instance (should be default)
+- you must have highlight.js configured in your Instance (should be default)
 - Download
   [highlightjs-hugo-discourse.zip](https://github.com/irkode/highlightjs-hugo/releases/latest/download/highlightjs-hugo-discourse.zip)
 - Extract to the downloaded archive to a folder of your choice. After extraction the folder contains

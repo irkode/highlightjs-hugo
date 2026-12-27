@@ -8,7 +8,7 @@ const outputDir = 'hugen/docs/themes/huggingsite/assets/img/favicons';
 
 const config = {
    path: '/favicons',
-   appName: 'Highlight 4 Hugo',
+   appName: 'HighlightJS 4 Hugo',
    background: '#ffffff',
    theme_color: '#ffffff',
    icons: {
