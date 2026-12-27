@@ -53,4 +53,4 @@
 
 [module]
    [module.hugoVersion]
-      min = '0.172.3'
+      min = '0.173.1'

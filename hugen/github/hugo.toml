@@ -18,7 +18,10 @@ uglyURLs           = true
    description = "Advanced syntax highlighting for HuGo templates"
    [params.baseURLs]
       "repo" = "https://github.com/irkode/highlightjs-hugo/"
-      "site" = "https://irkode.github.io/highlightjs-hugo/"
+   [params.huggingsite]
+      [params.huggingsite.urls]
+         repo = "https://github.com/irkode/highlightjs-hugo/"
+         site = "https://irkode.github.io/highlightjs-hugo/"
 
 [build]
    noJSConfigInAssets = true
