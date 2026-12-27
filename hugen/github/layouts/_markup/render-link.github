@@ -1,5 +1,5 @@
 {{- $u := urls.Parse .Destination -}}
-{{ with index site.Params.baseURLs $u.Scheme }}
+{{ with index site.Params.huggingsite.urls $u.Scheme }}
    {{ $requestURI := $u.RequestURI }}
    {{ if ne "repo" $u.Scheme }}
       {{ $requestURI = $u.RequestURI | strings.TrimSuffix (path.Ext $u.RequestURI) }}

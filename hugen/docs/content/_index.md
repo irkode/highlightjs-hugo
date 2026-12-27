@@ -5,8 +5,6 @@ description = '''Advanced syntax highlighting for Hugo and Go templates with hig
  - plus Discourse theme components and Chroma-friendly setup.'''
 +++
 
-Sumary
-
 <!--more-->
 
 Did you ever wonder why hugo templates get random highlighting in
@@ -70,7 +68,7 @@ Development Environment is a Windows 11 Professional with a recent _Powershell C
 
 - Components we use and provide manually
    - Powershell Core
-   - Hugo ≥ v0.172.3
+   - Hugo ≥ v0.173.1
    - Go ≥ 1.27.3
    - Node 22.22.3 (last known version that works on windows with highlight.js)
    - Node 26 (for dev scripts)

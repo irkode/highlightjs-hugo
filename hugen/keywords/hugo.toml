@@ -31,14 +31,14 @@ uglyUrls = 'true'
       ignoreConfig  = true
       ignoreImports = true
       path          = 'github.com/gohugoio/hugoDocs'
-      version       = 'v0.165.1-0.20261212183000-80036856cb86'
+      version       = 'v0.165.1-0.20261226213342-b482b54f8a18'
       [[module.imports.mounts]]
          source = "content/en/functions"
          target = "content/pinned"
       # these are referenced even if a page is not rendered
       [[module.imports.mounts]]
          source = "layouts/_shortcodes"
-         target = "layouts/functions/_shortcodes"
+         target = "layouts/_shortcodes"
 
    [module.hugoVersion]
       min = '0.173.1'

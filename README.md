@@ -24,7 +24,7 @@ This is due to the use of [highlight.js](https://highlightjs.org/), which does n
   - Template keywords
   - Built-in functions
   - Aliases
-- Improved automatic language detection (see [A word on Auto detection](https://irkode.github.io/highlightjs-hugo/highlightjs/autodetect))
+- Improved automatic language detection (see [A word on Auto detection](/highlightjs/autodetect.md))
 - Advanced highlighting scopes
 - Prebuilt **browser bundle** for immediate use
 
@@ -48,7 +48,7 @@ As of now we do not publish anything to a CDN.
 
 Downloaded artifacts contain their own `README.md` with instructions.
 
-For more details and examples visit the [Project documentation site](https://irkode.github.io/highlightjs-hugo/)
+For more details and examples visit the \[Project documentation site]\[]
 
 ## Build from Source
 
@@ -59,7 +59,7 @@ Development Environment is a Windows 11 Professional with a recent *Powershell C
 - Components we use and provide manually
   
   - Powershell Core
-  - Hugo ≥ v0.172.3
+  - Hugo ≥ v0.173.1
   - Go ≥ 1.27.3
   - Node 22.22.3 (last known version that works on windows with highlight.js)
   - Node 26 (for dev scripts)
@@ -84,7 +84,7 @@ Development Environment is a Windows 11 Professional with a recent *Powershell C
 
 ## Support
 
-Feedback, issues, and ideas are welcome. Please post these to the [Project issue tracker](https://github.com/irkode/highlightjs-hugo/issues/)
+Feedback, issues, and ideas are welcome. Please post these to the \[Project issue tracker]\[]
 
 ## Hugo as a Generator
 
@@ -99,7 +99,7 @@ Hugo is used as a general-purpose generation engine to:
 
 Take it as a nifty but hacky showcase to use Hugo as a generic templating and publishing engine – extended beyond static WEB web sites.
 
-If you want to dig in, here’s the source: [Hugen generator](https://github.com/irkode/highlightjs-hugo/tree/main/hugen)
+If you want to dig in, here’s the source: \[Hugen generator]\[]
 
 ## License
 
@@ -118,7 +118,9 @@ Licenses for foreign assets may be different:
 ## References
 
 - [Project GitHub Repository](https://github.com/irkode/highlightjs-hugo/)
-- [Project Documentation Site](https://irkode.github.io/highlightjs-hugo/)
+- [Project Issue Tracker](https://github.com/irkode/highlightjs-hugo/issues/)
+- [Project Documentation Site]()
 - [highlight.js Homepage](https://highlightjs.org/)
+- [Hugen generator](https://github.com/irkode/highlightjs-hugo/tree/main/hugen)
 - [Hugo Homepage](https://gohugo.io/)
 - [Hugo Discourse Forum](https://discourse.gohugo.io/)
