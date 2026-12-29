@@ -1,11 +1,14 @@
 {{- $u := urls.Parse .Destination -}}
-{{ with index site.Params.huggingsite.urls $u.Scheme }}
-   {{ $requestURI := $u.RequestURI }}
-   {{ if ne "repo" $u.Scheme }}
-      {{ $requestURI = $u.RequestURI | strings.TrimSuffix (path.Ext $u.RequestURI) }}
+{{- with index site.Params.huggingsite.urls $u.Scheme }}
+   {{- if eq "site" $u.Scheme }}
+      {{- $u = urls.JoinPath . $u.Host $u.RequestURI | urls.Parse }}
+   {{- else if eq "repo" $u.Scheme }}
+      {{- $u = urls.JoinPath . $u.Host $u.RequestURI | urls.Parse }}
+   {{- else }}
+      {{- errorf "LINK RENDER: no rule for handling %s" $u.Scheme }}
    {{- end }}
-   {{ $u = urls.JoinPath . $u.Host $requestURI | urls.Parse }}
 {{- end }}
+
 {{- $href := $u.String -}}
 {{- if strings.HasPrefix $u.String "#" -}}
 	{{- $href = printf "%s#%s" .PageInner.RelPermalink $u.Fragment -}}
@@ -25,5 +28,5 @@
 		{{- end -}}
 	{{- end -}}
 {{- end -}}
-<a href="{{ $href }}" {{- with .Title }} title="{{ . }}" {{- end }}>{{ .Text }}</a>
+<a href="{{ $href }}" {{- with .Title }} title="{{ . }}" {{- end }}>{{- .Text }}</a>
 {{- /**/ -}}

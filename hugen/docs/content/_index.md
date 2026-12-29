@@ -1,9 +1,10 @@
 +++
 title = "Advanced syntax highlighting for HuGo templates"
-description = '''Advanced syntax highlighting for Hugo and Go templates with highlight.js
-
- - plus Discourse theme components and Chroma-friendly setup.'''
 +++
+
+Advanced syntax highlighting for Hugo and Go templates with highlight.js
+
+Including Discourse theme components and Chroma-friendly setup.
 
 <!--more-->
 
@@ -30,7 +31,7 @@ incorrect or misleading highlighting.
    - Aliases
 
 - Improved automatic language detection (see
-  [A word on Auto detection](/highlightjs/autodetect.md))
+  [A word on Auto detection](site://highlightjs/autodetect))
 - Advanced highlighting scopes
 - Prebuilt **browser bundle** for immediate use
 
@@ -57,7 +58,7 @@ As of now we do not publish anything to a CDN.
 
 Downloaded artifacts contain their own `README.md` with instructions.
 
-For more details and examples visit the [Project documentation site][]
+For more details and examples visit the [Project Documentation Site](site://)
 
 ## Build from Source
 
@@ -96,7 +97,7 @@ Development Environment is a Windows 11 Professional with a recent _Powershell C
 ## Support
 
 Feedback, issues, and ideas are welcome. Please post these to the
-[Project issue tracker][]
+[Project Issue Tracker](repo://issues)
 
 ## Hugo as a Generator
 
@@ -113,7 +114,7 @@ Hugo is used as a general-purpose generation engine to:
 Take it as a nifty but hacky showcase to use Hugo as a generic templating and publishing engine –
 extended beyond static WEB web sites.
 
-If you want to dig in, here's the source: [Hugen generator][]
+If you want to dig in, here's the source: [Hugen generator](repo://tree/main/hugen)
 
 ## License
 
@@ -133,7 +134,7 @@ Licenses for foreign assets may be different:
 
 - [Project GitHub Repository](repo://)
 - [Project Issue Tracker](repo://issues)
-- [Project Documentation Site](/)
+- [Project Documentation Site](site://)
 - [highlight.js Homepage](https://highlightjs.org/)
 - [Hugen generator](repo://tree/main/hugen)
 - [Hugo Homepage](https://gohugo.io/)

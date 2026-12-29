@@ -17,5 +17,5 @@
 </div>
 <p><img align="center" src="highlightjs-hugo.png"></p>
 
-{{ .Content | transform.HTMLToMarkdown }}
+{{ .ContentWithoutSummary | transform.HTMLToMarkdown }}
 {{- /**/ -}}

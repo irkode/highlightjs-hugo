@@ -15,6 +15,7 @@ theme         = "huggingsite"
       siteLogo = "img/site-logo.png"
       [params.huggingsite.urls]
          repo = "https://github.com/irkode/highlightjs-hugo/"
+         site = "https://irkode.github.io/highlightjs-hugo/"
       [params.huggingsite.markup]
          enableHighlightJS = true
 

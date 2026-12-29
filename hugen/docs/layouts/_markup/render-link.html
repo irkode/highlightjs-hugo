@@ -1,11 +1,11 @@
-{{- $tpl := templates.Current.Name }}
-{{- $idx := math.Counter }}
 {{- $u := urls.Parse .Destination -}}
-{{ with index site.Params.huggingsite.urls $u.Scheme }}
-   {{ if eq "site" $u.Scheme }}
-      {{ $u = urls.JoinPath "/" $u.Host $u.RequestURI | urls.Parse }}
-   {{- else -}}
+{{- with index site.Params.huggingsite.urls $u.Scheme }}
+   {{- if eq "site" $u.Scheme }}
       {{- $u = urls.JoinPath . $u.Host $u.RequestURI | urls.Parse }}
+   {{- else if eq "repo" $u.Scheme }}
+      {{- $u = urls.JoinPath . $u.Host $u.RequestURI | urls.Parse }}
+   {{- else }}
+      {{- errorf "LINK RENDER: no rule for handling %s" $u.Scheme }}
    {{- end }}
 {{- end }}
 
@@ -28,5 +28,5 @@
 		{{- end -}}
 	{{- end -}}
 {{- end -}}
-<a href="{{ $href }}" {{- with .Title }} title="{{ . }}" {{- end }}>{{ .Text }}</a>
+<a href="{{ $href }}" {{- with .Title }} title="{{ . }}" {{- end }}>{{- .Text }}</a>
 {{- /**/ -}}
