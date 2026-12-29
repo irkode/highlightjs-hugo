@@ -1,7 +1,8 @@
 +++
-Description = "Setup a Discourse development instance for visual testing theme components and highlighting"
-Title = "Development Environment"
+title = "Development Environment"
 +++
+
+How to Setup a simple Discourse development instance for visual testing theme components and highlighting
 
 <!--more-->
 
@@ -12,41 +13,46 @@ theme component.
 
 ### Install WSL2 and Ubuntu
 
-```
-Open PowerShell as Administrator:
-wsl --install -d Ubuntu-24.04
-```
+* Open PowerShell as Administrator:
+   ```
+   wsl --install -d Ubuntu-24.04
+   ```
 
-Restart Windows if requested.
+* Restart Windows if requested.
 
-Start Ubuntu from the Start menu or using `wsl --install -d Ubuntu-24.04` and create your Linux
-username and password.
+* Start Ubuntu from a new terminal instance.
+   ```
+   wsl --install -d Ubuntu-24.04
+   ```
+   it will prompt for username and password
 
-Check that WSL2 is active: wsl --list --verbose
+* Check that WSL2 is active: wsl --list --verbose
 
-You should see Ubuntu an _Ubuntu-24.04_ entry (VERSION = 2).
+   You should see an _Ubuntu-24.04_ entry (VERSION = 2).
 
 ### Install Docker Desktop
 
-1. Download and install: _Docker Desktop for Windows_
+* Download and install: _Docker Desktop for Windows_
 
-2. Configure Docker to use the WSL2 Engine:
+* Configure Docker to use the WSL2 Engine:
 
    1. Start Docker Desktop
+
    1. Enable the WSL 2 based engine.
 
-      The menu might be at different places depending on your Docker Desktop version
+      The menu will be at different places depending on your Docker Desktop version
       - Classic UI: Settings → Resources → WSL Integration.
       - Modern UI: Settings → Choose Virtual Machine Manager (VMM)
 
    1. Apply the changes.
+
    1. Check Docker from your Ubuntu terminal:
       ```
       docker --version docker
       docker run hello-world
       ```
 
-   You should get the Docker test confirmation.
+      You should get the Docker test confirmation.
 
 ### Install Discourse development environment
 
@@ -66,7 +72,9 @@ application, database and required dependencies.
    > GitHub
 
    ```
-   cd ~ git clone https://github.com/discourse/discourse.git --single-branch -depth 1 cd discourse
+   cd ~
+   git clone https://github.com/discourse/discourse.git --single-branch -depth 1
+   cd discourse
    d/boot_dev --init
    ```
 
@@ -86,32 +94,36 @@ application, database and required dependencies.
    sudo usermod -aG docker $USER
    ```
 
-close your Ubuntu instance.
+* close your Ubuntu instance.
 
 1. Start Discourse
 
-   > You need to start two Ubuntu terminal windows. `wsl -d Ubuntu-24.04`
+   > You need to start *two* Ubuntu terminal windows using
+   >
+   > `wsl -d Ubuntu-24.04`
 
    Terminal 1:
 
    ```
-   cd ~/discourse d/rails s
+   cd ~/discourse
+   d/rails s
    ```
 
    Terminal 2:
 
    ```
-   cd ~/discourse d/dev --only ember
+   cd ~/discourse
+   d/dev --only ember
    ```
 
 1. Point your Windows Host Web browser to [http://localhost:3000]
 
-> At time of writing that installed _Discourse 2026.11.0-latest.2_ which exactly matches the version
+> At time of writing this installed _Discourse 2026.11.0-latest.2_ which exactly matches the version
 > on [Hugo Discourse Forum](https://discourse.gohugo.io/)
 
 ### Useful commands for the container
 
-all executed in WSL Ubuntu in folder `~/discourse`
+all executed in the _WSL Ubuntu_ terminal in folder `~/discourse`
 
 | Task                        | Command                                   |
 | --------------------------- | ----------------------------------------- |
@@ -123,7 +135,7 @@ all executed in WSL Ubuntu in folder `~/discourse`
 
 ## References:
 
-Guided by ChatGPT using `> Install Discourse 2026 on Windows 11 for Testing`as prompt
+Guided by ChatGPT using `> Install Discourse 2026 on Windows 11 for Testing` as prompt
 
 - [Developing using Docker](https://github.com/discourse/discourse/blob/main/docs/developer-guides/docs/02-development-environments/03-docker-setup.md)
 - [Discourse Dev Container](https://meta.discourse.org/t/developing-discourse-using-a-dev-container/336366?silent=true)

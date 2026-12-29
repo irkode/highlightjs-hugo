@@ -1,7 +1,8 @@
 +++
 title = "A word on auto detection"
-description = "How the Go and Hugo grammars use highlight.js relevance settings to win auto-detection against Handlebars and other similar template languages."
 +++
+
+How the Go and Hugo grammars use highlight.js relevance settings to win auto-detection against Handlebars and other similar template languages.
 
 <!--more-->
 

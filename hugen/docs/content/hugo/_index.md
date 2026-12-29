@@ -1,7 +1,11 @@
 +++
 title = "Using with Hugo & Chroma"
-description = "Combine Chroma's fast build-time highlighting with highlight.js for Hugo templates: a minimal setup passing what Chroma cannot highlight to highlight.js."
+# description = "Combine Chroma's fast build-time highlighting with highlight.js for Hugo templates. A minimal setup passing fenced code blocks Chroma cannot highlight to highlight.js."
 +++
+
+Combine Chroma's fast build-time highlighting with highlight.js for Hugo templates.
+
+A minimal setup passing fenced code blocks Chroma cannot highlight to highlight.js.
 
 <!--more-->
 

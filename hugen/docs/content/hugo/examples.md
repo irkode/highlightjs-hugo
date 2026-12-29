@@ -1,7 +1,8 @@
 +++
 title = "Examples - Hugo & Chroma"
-description = "Examples comparing Chroma and highlight.js output for Hugo templates, styled like Hugo's own documentation."
 +++
+
+Examples comparing Chroma and highlight.js output for Hugo templates, styled like Hugo's own documentation.
 
 <!--more-->
 

@@ -1,7 +1,10 @@
 +++
-Description = "Discourse theme components that wrap the highlight.js Go and Hugo grammars for correct template highlighting in Discourse forums."
-Title = "Discourse Theme Components"
+title = "Discourse Theme Components"
 +++
+
+Discourse theme components that wrap the highlight.js Go and Hugo grammars for correct template highlighting in Discourse forums.
+
+<!--more-->
 
 Wrapped [highlight.js grammars](/highlightjs) in _Discourse theme components_.
 

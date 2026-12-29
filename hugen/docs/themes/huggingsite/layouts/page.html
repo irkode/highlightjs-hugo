@@ -5,14 +5,14 @@
 			{{- if and (reflect.IsImageResource .) (reflect.IsImageResourceWithMeta .) }}
 				<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Page Teaser Image" />
 			{{- else }}
-				{{- $size := partialCached "img/layout-size.html" "section" "page" }}
+				{{- $size := partialCached "img/layout-size.html" "page" "page" }}
 				<img src="{{ .RelPermalink }}" {{- with $size.width }} width="{{ . }}" {{- end }}{{- with $size.height }} height="{{ . }}" {{- end }} alt="Page Teaser Image" />
 			{{- end }}
 		{{- end }}
 	</div>
 	<div class="headline-text">
-		<h1>{{- or .Params.Caption .Title }}</h1>
-		{{ .Summary }}
+		<h1>{{- .Title }}</h1>
+		{{- .Summary }}
 	</div>
 </div>
 {{- .ContentWithoutSummary }}

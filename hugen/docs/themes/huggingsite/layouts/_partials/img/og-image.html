@@ -20,31 +20,31 @@
 				"color" "#fbfaf5"
 				"font" $font
 				"linespacing" 8
-				"size" 60
+				"size" 36
 				"x" (mul $ogText.Width 0.5 | int)
 				"y" (mul $ogText.Height 0.5 | int)
 			}}
 			{{- $ogText = $ogText | images.Filter (images.Text site.Params.Description $optsText) }}
 
 			{{- $optsTitle := dict
-				"alignx" "center"
+				"alignx" "left"
 				"aligny" "center"
 				"color" "#000000"
 				"font" $font
 				"linespacing" 12
 				"size" 61
-				"x" 600
+				"x" 20
 				"y" 47
 			}}
 
 			{{ $optsURL := dict
-				"alignx" "center"
+				"alignx" "left"
 				"aligny" "center"
 				"color" "#000000"
 				"font" $font
 				"linespacing" 8
 				"size" 24
-				"x" 600
+				"x" 20
 				"y" 582
 			}}
 

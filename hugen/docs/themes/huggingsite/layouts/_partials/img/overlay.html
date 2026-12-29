@@ -27,12 +27,12 @@
 	{{- $opts = merge $default $opts }}
 {{- end }}
 
-{{ with $image := partialCached "./get-resized-image.html" (slice $opts.image $opts.scale) $opts.image $opts.scale }}
+{{- with $image := partialCached "./get-resized-image.html" (slice $opts.image $opts.scale) $opts.image $opts.scale }}
 	{{- if $opts.overlay }}
-		{{ if reflect.IsImageResourceProcessable $image }}
+		{{- if reflect.IsImageResourceProcessable $image }}
 			{{- $tileScale := printf "%dx%d" (div $image.Width 2) (div $image.Height 2) }}
 			{{- $overlay := partialCached "./get-resized-image.html" (slice $opts.overlay $tileScale) $opts.overlay $tileScale }}
-			{{ if reflect.IsImageResource $overlay }}
+			{{- if reflect.IsImageResource $overlay }}
 
 				{{- $posX := 0 -}}
             {{- $posY := 0 }}
@@ -66,11 +66,11 @@
 				{{- warnf "overlay is not an image or not processable => no overlay applied: [ %s (scale=%d)]" $overlay $opts.scale }}
 				{{- return . }}
 			{{- end }}
-		{{ else }}
+		{{- else }}
 			{{- warnf "image is not processable [%s] (type=%s) ==> Skipping overlay" . .MediaType }}
 			{{- return . }}
 		{{- end }}
-	{{ else }}
+	{{- else }}
 		{{- return . }}
 	{{- end }}
 {{- else }}

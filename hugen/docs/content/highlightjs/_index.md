@@ -1,7 +1,8 @@
 +++
 title = "highlight.js Grammars"
-description = "highlight.js grammars for Go and Hugo templates (HTML and text), with full keyword and built-in coverage, extra token scopes, and a prebuilt browser bundle."
 +++
+
+highlight.js grammars for Go and Hugo templates (HTML and text), with full keyword and built-in coverage, extra token scopes, and a prebuilt browser bundle.
 
 <!--more-->
 

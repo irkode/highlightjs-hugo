@@ -6,7 +6,7 @@
 				<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="About Image" />
 			{{- else }}
 				{{- $size := partialCached "img/layout-size.html" "about" "about" }}
-				<img src="{{ .RelPermalink }}"{{- with $size.width }} width="{{ . }}"{{- end }}{{- with $size.height }} height="{{ . }}"{{- end }} alt="About Image" />
+				<img src="{{ .RelPermalink }}" {{- with $size.width }} width="{{ . }}" {{- end }}{{- with $size.height }} height="{{ . }}" {{- end }} alt="About Image" />
 			{{- end }}
 		{{- end }}
 	</div>

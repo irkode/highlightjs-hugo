@@ -1,7 +1,8 @@
 +++
 title = "Examples - Discourse"
-description = "Hugo and Go template highlighting rendered with Discourse forum styles, compared against the usual Python auto-detection."
 +++
+
+Hugo and Go template highlighting rendered with Discourse forum styles, compared against the usual Python auto-detection.
 
 <!--more-->
 
